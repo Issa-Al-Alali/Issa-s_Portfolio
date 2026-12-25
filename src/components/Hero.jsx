@@ -1,87 +1,106 @@
-import React from "react";
+import React, { useState } from "react";
 import "./Hero.css";
 import heroImage from "../assets/Images/issa.png";
 import TypeWriter from "./TypeWriter";
 
+const metrics = [
+  { value: "4+", label: "Years Engineering", sub: "Software · Mobile · Data" },
+  { value: "2", label: "Data Roles", sub: "Kedra · Thales" },
+  { value: "M.Sc.", label: "AI & Data Eng", sub: "Lebanese Univ · 2026" },
+  { value: "100K+", label: "Records Processed", sub: "Pipelines & AI Agents" },
+];
+
+const telemetryRows = [
+  { key: "role", value: "Data Engineer", highlight: true },
+  { key: "org", value: "Kedra, Beirut" },
+  { key: "prev", value: "Thales (ETL / BI)" },
+  { key: "stack", value: "Dagster · MinIO · MongoDB" },
+  { key: "bi", value: "SQL Server · SSAS · Power BI" },
+  { key: "degree", value: "M.Sc. AI & Data Eng (2026)" },
+];
+
 const Hero = () => {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText("issa.al.alali@gmail.com");
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = "mailto:issa.al.alali@gmail.com";
+    }
+  };
+
   return (
     <section id="home" className="hero">
-      {/* Floating particles */}
-      <div className="particles">
-        <div className="particle"></div>
-        <div className="particle"></div>
-        <div className="particle"></div>
-        <div className="particle"></div>
-        <div className="particle"></div>
-        <div className="particle"></div>
-      </div>
-
-      {/* Scan line overlay */}
-      <div className="scan-lines"></div>
-
       <div className="container">
-        <div className="hero-content">
-          <div className="hero-text" data-aos="fade-up" data-aos-delay="200">
-            <h1 className="glitch" data-text="Issa Al-Alali">
-              Issa Al-Alali
-            </h1>
+        <div className="hero-grid">
+          <div className="hero-left" data-aos="fade-up">
+            <div className="status-pill">
+              <span className="status-dot" aria-hidden="true"></span>
+              <span>Data Engineer @ Kedra · Beirut / Zahle, LB</span>
+            </div>
 
-            <h2>
+            <h1 className="hero-title">Issa Al-Alali</h1>
+
+            <div className="hero-role">
+              <span className="role-prompt" aria-hidden="true">
+                &gt;_
+              </span>
               <TypeWriter
                 words={[
                   "AI / Data Engineer",
+                  "Data Pipelines & ETL Architect",
                   "Master's in AI & Data Engineering",
-                  "Full-Stack Software Engineer",
                 ]}
-                speed={70}
-                deleteSpeed={35}
+                speed={65}
+                deleteSpeed={32}
                 pause={2200}
               />
-            </h2>
-
-            <div className="hero-badges">
-              <span className="hero-badge cloud-badge">
-                <i className="fas fa-database"></i>
-                Data Pipelines — Dagster · ADF · Talend
-              </span>
-              <span className="hero-badge mlops-badge">
-                <i className="fas fa-chart-bar"></i>
-                BI &amp; Storage — SSAS · Power BI · MinIO · MongoDB
-              </span>
             </div>
 
-            <p>
+            <p className="hero-summary">
               Data Engineer with a software engineering background and 4+ years
               of development experience. Currently building data pipelines and
-              web scrapers at Kedra using Dagster, MongoDB, and MinIO.
-              Previously developed ETL pipelines, SSAS Tabular models, and Power
-              BI reports at Thales.
+              web scrapers at <strong>Kedra</strong> using Dagster, MongoDB,
+              and MinIO. Previously developed ETL pipelines, SSAS Tabular
+              models, and Power BI reports at <strong>Thales</strong>.
             </p>
 
-            <div className="hero-info">
-              <p>
-                <i className="fas fa-map-marker-alt"></i>
-                Zahle, Lebanon
-              </p>
-              <p>
-                <i className="fas fa-envelope"></i>
-                <a href="mailto:issa.al.alali@gmail.com">
-                  issa.al.alali@gmail.com
-                </a>
-              </p>
-              <p>
-                <i className="fas fa-phone"></i>
-                +961 70 144 631
-              </p>
+            <div className="hero-actions">
+              <a href="#contact" className="btn-primary">
+                Get in Touch
+                <i className="fas fa-arrow-right"></i>
+              </a>
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="btn-secondary"
+              >
+                <i className={`fas ${copied ? "fa-check" : "fa-copy"}`}></i>
+                {copied ? "Email Copied" : "issa.al.alali@gmail.com"}
+              </button>
             </div>
 
-            <div className="social-links">
+            <div className="hero-social">
+              <a
+                href="https://github.com/Issa-Al-Alali"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="social-link"
+                title="GitHub"
+                aria-label="GitHub"
+              >
+                <i className="fab fa-github"></i>
+              </a>
               <a
                 href="https://www.linkedin.com/in/issaalalali"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="social-link"
                 title="LinkedIn"
+                aria-label="LinkedIn"
               >
                 <i className="fab fa-linkedin-in"></i>
               </a>
@@ -91,34 +110,63 @@ const Hero = () => {
                 rel="noopener noreferrer"
                 className="social-link"
                 title="WhatsApp"
+                aria-label="WhatsApp"
               >
                 <i className="fab fa-whatsapp"></i>
               </a>
-              <a
-                href="https://github.com/Issa-Al-Alali"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="social-link"
-                title="GitHub"
-              >
-                <i className="fab fa-github"></i>
-              </a>
-            </div>
-
-            <a href="#contact" className="btn-primary">
-              <span className="btn-text">Contact Me</span>
-              <i className="fas fa-arrow-right"></i>
-              <span className="btn-shine"></span>
-            </a>
-          </div>
-
-          <div className="hero-image" data-aos="fade-left" data-aos-delay="400">
-            <div className="image-frame">
-              <img src={heroImage} alt="Issa Al-Alali — AI/Data Engineer" />
-              <div className="image-ring"></div>
-              <div className="image-ring ring-2"></div>
+              <span className="hero-phone">
+                <i className="fas fa-phone"></i>
+                +961 70 144 631
+              </span>
             </div>
           </div>
+
+          <div className="hero-right" data-aos="fade-up" data-aos-delay="120">
+            <div className="profile-bento">
+              <div className="portrait-frame">
+                <img
+                  src={heroImage}
+                  alt="Issa Al-Alali — AI/Data Engineer"
+                />
+                <div className="portrait-caption">
+                  <span className="caption-dot"></span>
+                  <span>issa_al_alali.profile</span>
+                </div>
+              </div>
+
+              <div className="telemetry-card">
+                <div className="telemetry-header">
+                  <span className="telemetry-title">
+                    <i className="fas fa-terminal"></i>
+                    system.metadata
+                  </span>
+                  <span className="telemetry-status">ACTIVE</span>
+                </div>
+                <div className="telemetry-body">
+                  {telemetryRows.map((row) => (
+                    <div key={row.key} className="telemetry-row">
+                      <span className="telemetry-key">{row.key}</span>
+                      <span
+                        className={`telemetry-val ${row.highlight ? "accent" : ""}`}
+                      >
+                        {row.value}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="metrics-strip" data-aos="fade-up" data-aos-delay="180">
+          {metrics.map((metric) => (
+            <div key={metric.label} className="metric-card">
+              <span className="metric-value">{metric.value}</span>
+              <span className="metric-label">{metric.label}</span>
+              <span className="metric-sub">{metric.sub}</span>
+            </div>
+          ))}
         </div>
       </div>
     </section>

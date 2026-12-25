@@ -1,42 +1,79 @@
-import React from "react";
-import { Navbar, Nav, Container, Button } from "react-bootstrap";
+import React, { useState, useEffect } from "react";
 import "./Header.css";
 
+const navItems = [
+  { href: "#about", label: "About" },
+  { href: "#skills", label: "Stack" },
+  { href: "#experience", label: "Experience" },
+  { href: "#featured", label: "Architecture" },
+  { href: "#projects", label: "Projects" },
+  { href: "#certifications", label: "Certifications" },
+  { href: "#contact", label: "Contact" },
+];
+
 const Header = ({ theme, toggleTheme }) => {
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const handleNavClick = () => setMenuOpen(false);
+
   return (
-    <Navbar collapseOnSelect expand="lg" fixed="top">
-      <Container>
-        <Navbar.Brand href="#home">
-          <div className="logo">
-            <span className="letter">I</span>
-            <span className="letter">S</span>
-            <span className="letter">S</span>
-            <span className="letter">A</span>
-          </div>
-        </Navbar.Brand>
-        <Navbar.Toggle aria-controls="responsive-navbar-nav" />
-        <Navbar.Collapse id="responsive-navbar-nav">
-          <Nav className="ms-auto">
-            <Nav.Link href="#home">Home</Nav.Link>
-            <Nav.Link href="#about">About</Nav.Link>
-            <Nav.Link href="#skills">Skills</Nav.Link>
-            <Nav.Link href="#experience">Experience</Nav.Link>
-            <Nav.Link href="#projects">Projects</Nav.Link>
-            <Nav.Link href="#certifications">Certifications</Nav.Link>
-            <Nav.Link href="#contact">Contact</Nav.Link>
-            <Button
-              variant="link"
-              onClick={toggleTheme}
-              className="theme-toggle-button"
+    <header className={`site-header ${scrolled ? "scrolled" : ""}`}>
+      <div className="container header-inner">
+        <a href="#home" className="brand-mark" onClick={handleNavClick}>
+          <span className="brand-tilde">~/</span>
+          <span className="brand-name">issa</span>
+          <span className="brand-dot" aria-hidden="true"></span>
+        </a>
+
+        <nav
+          className={`header-nav ${menuOpen ? "open" : ""}`}
+          aria-label="Primary navigation"
+        >
+          {navItems.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="nav-link"
+              onClick={handleNavClick}
             >
-              <i
-                className={`fas ${theme === "light" ? "fa-moon" : "fa-sun"}`}
-              ></i>
-            </Button>
-          </Nav>
-        </Navbar.Collapse>
-      </Container>
-    </Navbar>
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="header-actions">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="icon-btn"
+            aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+            title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+          >
+            <i
+              className={`fas ${theme === "light" ? "fa-moon" : "fa-sun"}`}
+            ></i>
+          </button>
+
+          <button
+            type="button"
+            className={`icon-btn mobile-toggle ${menuOpen ? "active" : ""}`}
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-label="Toggle navigation menu"
+            aria-expanded={menuOpen}
+          >
+            <i className={`fas ${menuOpen ? "fa-times" : "fa-bars"}`}></i>
+          </button>
+        </div>
+      </div>
+    </header>
   );
 };
 

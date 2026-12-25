@@ -1,124 +1,107 @@
-/* ===== Footer — Premium ===== */
+/* ===== Minimal Engineering Footer ===== */
 .footer {
-  background-color: var(--color-background-alt);
-  padding: var(--spacing-2xl) 0 var(--spacing-md);
-  border-top: 1px solid var(--color-border-default);
   position: relative;
+  z-index: 1;
+  border-top: 1px solid var(--color-border-default);
+  background: var(--color-background-alt);
+  padding: 3.5rem 0 2rem;
 }
 
-.footer::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(var(--primary-rgb), 0.3),
-    transparent
-  );
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  margin-bottom: 2.5rem;
 }
 
-.footer-content {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-xl);
-  margin-bottom: var(--spacing-xl);
-}
-
-.footer-info h3 {
-  font-size: 1.5rem;
-  font-weight: 800;
-  margin-bottom: var(--spacing-xs);
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 700;
   color: var(--color-heading);
-  letter-spacing: -0.01em;
+  margin-bottom: 0.6rem;
+}
+
+.footer-brand:hover {
+  color: var(--color-heading);
 }
 
 .footer-info p {
-  color: var(--color-text-secondary);
-  font-size: 0.92rem;
-}
-
-.footer-links {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-xl);
-}
-
-.footer-section h4 {
-  font-size: 1rem;
-  font-weight: 700;
-  margin-bottom: var(--spacing-md);
-  color: var(--color-heading);
-  position: relative;
-  padding-bottom: 0.5rem;
-}
-
-.footer-section h4::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 24px;
-  height: 2px;
-  background: linear-gradient(90deg, var(--primary), var(--accent-cyan));
-  border-radius: 1px;
-}
-
-.footer-section ul {
-  list-style: none;
-}
-
-.footer-section li {
-  margin-bottom: var(--spacing-xs);
-  color: var(--color-text-secondary);
   font-size: 0.88rem;
-}
-
-.footer-section a {
   color: var(--color-text-secondary);
-  text-decoration: none;
-  transition: all var(--transition-fast);
-  display: inline-block;
+  margin-bottom: 0.5rem;
 }
 
-.footer-section a:hover {
-  color: var(--primary);
-  transform: translateX(3px);
-}
-
-.footer-bottom {
-  padding-top: var(--spacing-lg);
-  border-top: 1px solid var(--color-border-default);
-  text-align: center;
-}
-
-.footer-bottom p {
-  font-size: 0.85rem;
+.footer-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
   color: var(--color-text-muted);
 }
 
-.footer-bottom a {
+.footer-location i {
   color: var(--primary);
-  font-weight: 500;
+  font-size: 0.68rem;
 }
 
-/* ===== Responsive ===== */
-@media (min-width: 768px) {
-  .footer-content {
-    flex-direction: row;
-    justify-content: space-between;
-  }
+.footer-col h4 {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-heading);
+  margin-bottom: 0.85rem;
+}
 
-  .footer-info {
-    flex: 1;
-  }
+.footer-col ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
 
-  .footer-links {
-    flex: 2;
-    flex-direction: row;
-    justify-content: space-around;
+.footer-col li {
+  font-size: 0.86rem;
+  color: var(--color-text-secondary);
+}
+
+.footer-bottom {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border-default);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.footer-bottom p {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--color-text-muted);
+}
+
+.back-to-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--color-text-secondary);
+  transition: color var(--transition-fast);
+}
+
+.back-to-top:hover {
+  color: var(--primary);
+}
+
+@media (max-width: 768px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
   }
 }

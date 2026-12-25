@@ -1,249 +1,147 @@
-/* ===== Skills — Futuristic Cluster Grid ===== */
-
-/* Staggered skill pill reveal */
-@keyframes pill-reveal {
-  0% {
-    opacity: 0;
-    transform: translateY(8px) scale(0.9);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-/* Animated gradient border */
-@keyframes border-rotate {
-  0% {
-    --angle: 0deg;
-  }
-  100% {
-    --angle: 360deg;
-  }
-}
-
-.skills-cluster-grid {
+/* ===== Skills — Asymmetric Engineering Bento Grid ===== */
+.skills-bento-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--spacing-lg);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.1rem;
 }
 
-.skill-cluster-card {
+.skill-bento-card {
   background: var(--color-background-card);
   border: 1px solid var(--color-border-default);
-  border-radius: var(--radius-2xl);
-  padding: var(--spacing-lg) var(--spacing-lg) var(--spacing-xl);
-  transition: all var(--transition-normal);
-  position: relative;
-  overflow: hidden;
+  border-radius: var(--radius-xl);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition:
+    border-color var(--transition-fast),
+    transform var(--transition-fast),
+    background-color var(--transition-fast);
 }
 
-/* Top gradient accent bar */
-.skill-cluster-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: var(--cluster-color, var(--primary));
-  opacity: 0.6;
-  transition: all var(--transition-normal);
+.skill-bento-card.wide {
+  grid-column: span 7;
 }
 
-/* Subtle glow on hover */
-.skill-cluster-card::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 80px;
+.skill-bento-card.narrow {
+  grid-column: span 5;
+}
+
+.skill-bento-card.is-featured {
+  border-color: rgba(var(--primary-rgb), 0.28);
   background: linear-gradient(
     180deg,
-    rgba(var(--primary-rgb), 0.04),
-    transparent
+    rgba(var(--primary-rgb), 0.04) 0%,
+    var(--color-background-card) 60%
   );
-  opacity: 0;
-  transition: opacity var(--transition-normal);
-  pointer-events: none;
 }
 
-.skill-cluster-card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-xl);
-  border-color: rgba(var(--primary-rgb), 0.15);
+.skill-bento-card:hover {
+  border-color: rgba(var(--primary-rgb), 0.4);
+  transform: translateY(-2px);
 }
 
-.skill-cluster-card:hover::before {
-  opacity: 1;
-  height: 4px;
+.bento-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
-.skill-cluster-card:hover::after {
-  opacity: 1;
-}
-
-/* Cluster-specific glow colors */
-.skill-cluster-card:nth-child(1):hover {
-  box-shadow: 0 15px 30px -5px rgba(167, 139, 250, 0.12);
-}
-.skill-cluster-card:nth-child(2):hover {
-  box-shadow: 0 15px 30px -5px rgba(34, 211, 238, 0.12);
-}
-.skill-cluster-card:nth-child(3):hover {
-  box-shadow: 0 15px 30px -5px rgba(52, 211, 153, 0.12);
-}
-.skill-cluster-card:nth-child(4):hover {
-  box-shadow: 0 15px 30px -5px rgba(251, 191, 36, 0.12);
-}
-
-.cluster-header {
+.bento-title-group {
   display: flex;
   align-items: center;
-  gap: var(--spacing-sm);
-  margin-bottom: var(--spacing-lg);
+  gap: 0.85rem;
 }
 
-.cluster-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-lg);
+.bento-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.15rem;
-  color: var(--cluster-color, var(--primary));
+  font-size: 0.95rem;
+  color: var(--primary);
+  background: rgba(var(--primary-rgb), 0.08);
+  border: 1px solid rgba(var(--primary-rgb), 0.16);
   flex-shrink: 0;
-  transition: all var(--transition-normal);
 }
 
-/* Cluster-specific icon backgrounds */
-.skill-cluster-card:nth-child(1) .cluster-icon {
-  background: rgba(167, 139, 250, 0.1);
-}
-.skill-cluster-card:nth-child(2) .cluster-icon {
-  background: rgba(34, 211, 238, 0.1);
-}
-.skill-cluster-card:nth-child(3) .cluster-icon {
-  background: rgba(52, 211, 153, 0.1);
-}
-.skill-cluster-card:nth-child(4) .cluster-icon {
-  background: rgba(251, 191, 36, 0.1);
+.bento-code {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+  margin-bottom: 0.15rem;
 }
 
-.skill-cluster-card:hover .cluster-icon {
-  transform: scale(1.1);
-}
-
-.cluster-header h3 {
-  font-size: 1.05rem;
+.bento-title-group h3 {
+  font-size: 1.06rem;
   font-weight: 700;
   color: var(--color-heading);
-  line-height: 1.3;
-  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.bento-count {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-default);
+  background: var(--color-background-elevated);
+  flex-shrink: 0;
+}
+
+.bento-summary {
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
 }
 
 .cluster-skills {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 0.42rem;
+  margin-top: auto;
 }
 
 .skill-pill {
-  display: inline-block;
-  padding: 0.3rem 0.7rem;
-  background: rgba(var(--primary-rgb), 0.05);
-  color: var(--color-text-default);
-  border-radius: var(--radius-full);
-  font-size: 0.76rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.66rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
   font-weight: 500;
-  border: 1px solid rgba(var(--primary-rgb), 0.08);
-  transition: all var(--transition-fast);
-  white-space: nowrap;
-  opacity: 0;
-  animation: pill-reveal 0.4s ease forwards;
-}
-
-/* Staggered delays for up to 12 pills */
-.skill-pill:nth-child(1) {
-  animation-delay: 0.05s;
-}
-.skill-pill:nth-child(2) {
-  animation-delay: 0.1s;
-}
-.skill-pill:nth-child(3) {
-  animation-delay: 0.15s;
-}
-.skill-pill:nth-child(4) {
-  animation-delay: 0.2s;
-}
-.skill-pill:nth-child(5) {
-  animation-delay: 0.25s;
-}
-.skill-pill:nth-child(6) {
-  animation-delay: 0.3s;
-}
-.skill-pill:nth-child(7) {
-  animation-delay: 0.35s;
-}
-.skill-pill:nth-child(8) {
-  animation-delay: 0.4s;
-}
-.skill-pill:nth-child(9) {
-  animation-delay: 0.45s;
-}
-.skill-pill:nth-child(10) {
-  animation-delay: 0.5s;
-}
-.skill-pill:nth-child(11) {
-  animation-delay: 0.55s;
-}
-.skill-pill:nth-child(12) {
-  animation-delay: 0.6s;
+  color: var(--color-text-default);
+  background: var(--color-background-elevated);
+  border: 1px solid var(--color-border-default);
+  transition:
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    background-color var(--transition-fast);
 }
 
 .skill-pill:hover {
-  background: rgba(var(--primary-rgb), 0.1);
-  border-color: rgba(var(--primary-rgb), 0.2);
-  transform: translateY(-1px);
+  color: var(--primary);
+  border-color: rgba(var(--primary-rgb), 0.35);
+  background: rgba(var(--primary-rgb), 0.06);
 }
 
-/* Cluster-specific pill hover colors */
-.skill-cluster-card:nth-child(1) .skill-pill:hover {
-  background: rgba(167, 139, 250, 0.1);
-  border-color: rgba(167, 139, 250, 0.2);
-  color: var(--accent-violet);
-}
-.skill-cluster-card:nth-child(2) .skill-pill:hover {
-  background: rgba(34, 211, 238, 0.1);
-  border-color: rgba(34, 211, 238, 0.2);
-  color: var(--accent-cyan);
-}
-.skill-cluster-card:nth-child(3) .skill-pill:hover {
-  background: rgba(52, 211, 153, 0.1);
-  border-color: rgba(52, 211, 153, 0.2);
-  color: var(--accent-emerald);
-}
-.skill-cluster-card:nth-child(4) .skill-pill:hover {
-  background: rgba(251, 191, 36, 0.1);
-  border-color: rgba(251, 191, 36, 0.2);
-  color: var(--accent-amber);
-}
-
-/* ===== Responsive ===== */
-@media (max-width: 1024px) {
-  .skills-cluster-grid {
-    grid-template-columns: repeat(2, 1fr);
+@media (max-width: 960px) {
+  .skill-bento-card.wide,
+  .skill-bento-card.narrow {
+    grid-column: span 12;
   }
 }
 
-@media (max-width: 600px) {
-  .skills-cluster-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .skill-cluster-card {
-    padding: var(--spacing-md);
+@media (max-width: 520px) {
+  .skill-bento-card {
+    padding: 1.2rem;
   }
 }

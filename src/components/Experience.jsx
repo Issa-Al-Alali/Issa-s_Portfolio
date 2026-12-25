@@ -13,6 +13,7 @@ const experienceData = [
     company: "Kedra, Beirut",
     type: "Full-time",
     date: "Oct 2026 - Present",
+    current: true,
     points: [
       "Design and develop automated data pipelines using <strong>Dagster</strong> for web data ingestion and processing.",
       "Build <strong>web scrapers</strong> to collect documents and extract their metadata from online sources.",
@@ -78,50 +79,58 @@ const Experience = () => {
     <section id="experience" className="section experience">
       <div className="container">
         <div className="section-header" data-aos="fade-up">
-          <span className="section-tag">Work History</span>
-          <h2 className="section-title">Professional Experience</h2>
+          <span className="section-tag">03 / Experience</span>
+          <h2 className="section-title">Work History</h2>
         </div>
+
         <div className="timeline">
           {experienceData.map((job, index) => (
             <div
-              key={index}
-              className="timeline-item"
+              key={`${job.company}-${job.date}`}
+              className={`timeline-item ${job.current ? "is-current" : ""}`}
               data-aos="fade-up"
-              data-aos-delay={100 * (index + 1)}
+              data-aos-delay={50 * index}
             >
-              <div className="timeline-dot"></div>
+              <div className="timeline-dot" aria-hidden="true"></div>
               <div className="timeline-content">
-                <div className="timeline-image">
-                  {job.image ? (
-                    <img src={job.image} alt={job.alt} />
-                  ) : (
-                    <span
-                      className="timeline-company-badge"
-                      aria-label={job.alt}
-                    >
-                      {job.initials}
-                    </span>
-                  )}
-                </div>
-                <div className="timeline-info">
-                  <h3>{job.title}</h3>
-                  <h4>
-                    {job.company}
-                    <span className="job-type">{job.type}</span>
-                  </h4>
-                  <span className="timeline-date">
-                    <i className="fas fa-calendar-alt"></i>
+                <div className="timeline-top">
+                  <div className="timeline-brand">
+                    <div className="timeline-image">
+                      {job.image ? (
+                        <img src={job.image} alt={job.alt} />
+                      ) : (
+                        <span
+                          className="timeline-company-badge"
+                          aria-label={job.alt}
+                        >
+                          {job.initials}
+                        </span>
+                      )}
+                    </div>
+                    <div>
+                      <h3>{job.title}</h3>
+                      <div className="timeline-meta">
+                        <span className="timeline-company">{job.company}</span>
+                        <span className="job-type">{job.type}</span>
+                      </div>
+                    </div>
+                  </div>
+                  <span
+                    className={`timeline-date ${job.current ? "current" : ""}`}
+                  >
+                    {job.current && <span className="live-indicator"></span>}
                     {job.date}
                   </span>
-                  <ul className="timeline-points">
-                    {job.points.map((point, i) => (
-                      <li
-                        key={i}
-                        dangerouslySetInnerHTML={{ __html: point }}
-                      ></li>
-                    ))}
-                  </ul>
                 </div>
+
+                <ul className="timeline-points">
+                  {job.points.map((point, i) => (
+                    <li
+                      key={i}
+                      dangerouslySetInnerHTML={{ __html: point }}
+                    ></li>
+                  ))}
+                </ul>
               </div>
             </div>
           ))}
