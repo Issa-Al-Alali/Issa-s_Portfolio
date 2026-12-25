@@ -109,6 +109,14 @@
   padding: 8px;
 }
 
+.timeline-company-badge {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--primary);
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
 .timeline-info {
   flex: 1;
 }

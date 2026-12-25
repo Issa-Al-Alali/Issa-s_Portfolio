@@ -29,7 +29,8 @@ const Hero = () => {
             <h2>
               <TypeWriter
                 words={[
-                  "AI & Data Engineering Specialist",
+                  "AI / Data Engineer",
+                  "Master's in AI & Data Engineering",
                   "Full-Stack Software Engineer",
                 ]}
                 speed={70}
@@ -40,20 +41,21 @@ const Hero = () => {
 
             <div className="hero-badges">
               <span className="hero-badge cloud-badge">
-                <i className="fas fa-cloud"></i>
-                Cloud-Ready — AWS EC2 &amp; S3
+                <i className="fas fa-database"></i>
+                Data Pipelines — Dagster · ADF · Talend
               </span>
               <span className="hero-badge mlops-badge">
-                <i className="fas fa-cogs"></i>
-                MLOps — MLflow · DVC · Docker
+                <i className="fas fa-chart-bar"></i>
+                BI &amp; Storage — SSAS · Power BI · MinIO · MongoDB
               </span>
             </div>
 
             <p>
-              3+ years of professional engineering experience transitioning into
-              MLOps, LLM Fine-tuning, and Scalable Data Pipelines. Expert in
-              building scalable systems and API architecture, now applying deep
-              learning and Big Data to enterprise-level challenges.
+              Data Engineer with a software engineering background and 4+ years
+              of development experience. Currently building data pipelines and
+              web scrapers at Kedra using Dagster, MongoDB, and MinIO.
+              Previously developed ETL pipelines, SSAS Tabular models, and Power
+              BI reports at Thales.
             </p>
 
             <div className="hero-info">
@@ -112,7 +114,7 @@ const Hero = () => {
 
           <div className="hero-image" data-aos="fade-left" data-aos-delay="400">
             <div className="image-frame">
-              <img src={heroImage} alt="Issa Al-Alali — Software Engineer" />
+              <img src={heroImage} alt="Issa Al-Alali — AI/Data Engineer" />
               <div className="image-ring"></div>
               <div className="image-ring ring-2"></div>
             </div>

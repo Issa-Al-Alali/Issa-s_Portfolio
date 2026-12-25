@@ -7,29 +7,56 @@ import megabeeImage from "../assets/Images/megabee.png";
 
 const experienceData = [
   {
-    image: amedazImage,
-    alt: "Amedaz",
-    title: "Mobile App Developer Lead",
-    company: "Amedaz",
+    initials: "K",
+    alt: "Kedra",
+    title: "Data Engineer",
+    company: "Kedra, Beirut",
     type: "Full-time",
-    date: "Sep 2024 - Present",
+    date: "Oct 2026 - Present",
     points: [
-      "Lead cross-platform mobile development using <strong>Flutter</strong>, focusing on offline data synchronization and complex SQL-based state management.",
-      "Optimized application performance through efficient <strong>API integration</strong> and data orchestration patterns.",
-      "Orchestrated professional <strong>CI/CD workflows</strong> and collaborated with cross-functional teams to deliver production-ready software.",
+      "Design and develop automated data pipelines using <strong>Dagster</strong> for web data ingestion and processing.",
+      "Build <strong>web scrapers</strong> to collect documents and extract their metadata from online sources.",
+      "Manage document and metadata storage using <strong>MinIO</strong> and <strong>MongoDB</strong>.",
+    ],
+  },
+  {
+    initials: "TH",
+    alt: "Thales",
+    title: "Data Engineering Intern",
+    company: "Thales, Beirut",
+    type: "Internship",
+    date: "Apr 2026 - Oct 2026",
+    points: [
+      "Developed and maintained enterprise <strong>ETL</strong> and data integration pipelines.",
+      "Designed and implemented data workflows using <strong>Talend</strong> and <strong>Azure Data Factory</strong>.",
+      "Worked with <strong>Microsoft SQL Server</strong> for database development, data transformation, querying, and data preparation.",
+      "Developed <strong>SSAS Tabular models/cubes</strong> to structure and expose analytical data for reporting and business analysis.",
+      "Created <strong>Power BI</strong> reports and dashboards based on enterprise data models.",
+      "Worked across the data engineering lifecycle, from data extraction and transformation to modeling and visualization.",
     ],
   },
   {
     image: freelanceImage,
     alt: "Freelance",
-    title: "Full-Stack & Mobile App Developer",
+    title: "Freelance Flutter/Full-Stack Developer",
     company: "Self-employed",
     type: "Freelance",
-    date: "Feb 2022 - Present",
+    date: "Feb 2022 - Oct 2026",
     points: [
       "Managed the full development lifecycle for diverse clients, from <strong>UI/UX design</strong> to backend and Firebase integration.",
-      "Engineered custom mobile and web solutions, implementing <strong>RESTful APIs</strong> and robust data security practices.",
-      "Demonstrated strong project management by successfully balancing client deliverables with academic studies.",
+      "Engineered custom mobile solutions and implemented <strong>RESTful APIs</strong> and data security.",
+    ],
+  },
+  {
+    image: amedazImage,
+    alt: "Amedaz",
+    title: "Mobile App Developer (Flutter)",
+    company: "Amedaz, Zahle",
+    type: "Full-time",
+    date: "Sep 2024 - Mar 2026",
+    points: [
+      "Developed cross-platform mobile applications using <strong>Flutter</strong>, focusing on offline data synchronization and complex SQL-based state management.",
+      "Optimized application performance and load time through efficient <strong>API integration</strong>.",
     ],
   },
   {
@@ -65,7 +92,16 @@ const Experience = () => {
               <div className="timeline-dot"></div>
               <div className="timeline-content">
                 <div className="timeline-image">
-                  <img src={job.image} alt={job.alt} />
+                  {job.image ? (
+                    <img src={job.image} alt={job.alt} />
+                  ) : (
+                    <span
+                      className="timeline-company-badge"
+                      aria-label={job.alt}
+                    >
+                      {job.initials}
+                    </span>
+                  )}
                 </div>
                 <div className="timeline-info">
                   <h3>{job.title}</h3>

@@ -19,35 +19,38 @@ const About = () => {
             <img src={aboutImage} alt="Issa Al-Alali" />
           </div>
           <div className="about-text" data-aos="fade-left" data-aos-delay="400">
-            <h3>Software Engineer | Master's in AI & Data Engineering</h3>
+            <h3>AI/Data Engineer | Master's in AI &amp; Data Engineering</h3>
             <p className="about-tagline">
               <i>
-                Bridging 3+ Years of Production Engineering with AI & Big Data
-                Specialization
+                Bridging 4+ Years of Software Engineering with Reliable Data
+                Pipelines, BI &amp; AI
               </i>
             </p>
             <p>
-              Software Engineer with 3+ years of experience in full-stack and
-              mobile development, currently specializing in AI and Data
-              Engineering. Expert in building scalable systems and API
-              architecture, now applying deep learning (PyTorch), MLOps (DVC,
-              MLflow), and Big Data (Spark, Hadoop) to enterprise-level
-              challenges. Proven ability to transition complex business logic
-              into autonomous AI agents and automated CI/CD pipelines.
+              Data Engineer with a software engineering background and 4+ years
+              of development experience. Currently building automated data
+              pipelines and web scrapers at Kedra using Dagster, with MongoDB
+              and MinIO for document and metadata storage. Previously developed
+              enterprise ETL pipelines, Talend and Azure Data Factory workflows,
+              SSAS Tabular models, and Power BI reports at Thales. Holding a
+              Master's in AI and Data Engineering, with a focus on building
+              reliable, maintainable data solutions.
             </p>
             <div className="about-education">
               <div className="education-item">
                 <i className="fas fa-graduation-cap"></i>
                 <div>
-                  <strong>Master's in AI & Data Engineering</strong>
-                  <span>Lebanese University — Present</span>
+                  <strong>
+                    Master's in Artificial Intelligence and Data Engineering
+                  </strong>
+                  <span>Lebanese University — Sep 2026</span>
                 </div>
               </div>
               <div className="education-item">
                 <i className="fas fa-graduation-cap"></i>
                 <div>
-                  <strong>B.Sc. in Computer Science</strong>
-                  <span>Lebanese University</span>
+                  <strong>Bachelor of Science in Computer Science (B.Sc.)</strong>
+                  <span>Lebanese University — Sep 2024</span>
                 </div>
               </div>
             </div>
