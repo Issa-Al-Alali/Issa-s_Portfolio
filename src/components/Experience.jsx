@@ -1,13 +1,15 @@
 import React from "react";
 import "./Experience.css";
 
+import kedraImage from "../assets/Images/kedrase_logo.jpg";
+import thalesImage from "../assets/Images/thales.webp";
 import amedazImage from "../assets/Images/amedaz.png";
 import freelanceImage from "../assets/Images/freelance.webp";
 import megabeeImage from "../assets/Images/megabee.png";
 
 const experienceData = [
   {
-    initials: "K",
+    image: kedraImage,
     alt: "Kedra",
     title: "Data Engineer",
     company: "Kedra, Beirut",
@@ -21,7 +23,8 @@ const experienceData = [
     ],
   },
   {
-    initials: "TH",
+    image: thalesImage,
+    imgClass: "logo-zoom",
     alt: "Thales",
     title: "Data Engineering Intern",
     company: "Thales, Beirut",
@@ -96,16 +99,11 @@ const Experience = () => {
                 <div className="timeline-top">
                   <div className="timeline-brand">
                     <div className="timeline-image">
-                      {job.image ? (
-                        <img src={job.image} alt={job.alt} />
-                      ) : (
-                        <span
-                          className="timeline-company-badge"
-                          aria-label={job.alt}
-                        >
-                          {job.initials}
-                        </span>
-                      )}
+                      <img
+                        src={job.image}
+                        alt={job.alt}
+                        className={job.imgClass || ""}
+                      />
                     </div>
                     <div>
                       <h3>{job.title}</h3>

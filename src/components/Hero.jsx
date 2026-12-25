@@ -124,10 +124,12 @@ const Hero = () => {
           <div className="hero-right" data-aos="fade-up" data-aos-delay="120">
             <div className="profile-bento">
               <div className="portrait-frame">
-                <img
-                  src={heroImage}
-                  alt="Issa Al-Alali — AI/Data Engineer"
-                />
+                <div className="portrait-stage">
+                  <img
+                    src={heroImage}
+                    alt="Issa Al-Alali — AI/Data Engineer"
+                  />
+                </div>
                 <div className="portrait-caption">
                   <span className="caption-dot"></span>
                   <span>issa_al_alali.profile</span>

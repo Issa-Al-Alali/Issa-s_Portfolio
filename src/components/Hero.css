@@ -141,11 +141,35 @@
   box-shadow: var(--shadow-lg);
 }
 
-.portrait-frame img {
+.portrait-stage {
+  position: relative;
   width: 100%;
-  aspect-ratio: 4 / 3.2;
-  object-fit: cover;
-  object-position: center top;
+  aspect-ratio: 4 / 3.3;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 50% 42%,
+      rgba(var(--primary-rgb), 0.16),
+      transparent 62%
+    ),
+    radial-gradient(var(--grid-dot-color) 1px, transparent 1px),
+    linear-gradient(
+      180deg,
+      var(--color-background-elevated) 0%,
+      var(--color-background-card) 100%
+    );
+  background-size: 100% 100%, 20px 20px, 100% 100%;
+}
+
+.portrait-stage img {
+  position: absolute;
+  height: 185%;
+  width: auto;
+  max-width: none;
+  top: -42%;
+  left: 50%;
+  transform: translateX(-52.6%);
+  object-fit: contain;
   display: block;
 }
 
@@ -308,8 +332,8 @@
     gap: 2.25rem;
   }
 
-  .portrait-frame img {
-    aspect-ratio: 16 / 10;
+  .portrait-stage {
+    aspect-ratio: 16 / 11;
   }
 
   .metrics-strip {
