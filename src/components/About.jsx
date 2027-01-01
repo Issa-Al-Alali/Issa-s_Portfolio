@@ -4,26 +4,30 @@ import aboutImage from "../assets/Images/about.jpg";
 
 const About = () => {
   return (
-    <section id="about" className="section about">
+    <section id="about" className="about">
       <div className="container">
-        <div className="section-header" data-aos="fade-up">
+        <header className="about-header">
           <span className="section-tag">01 / About</span>
-          <h2 className="section-title">Engineering Background</h2>
-        </div>
+          <h2 className="display" data-split data-quiet="0.6">
+            Engineering Background
+          </h2>
+        </header>
 
-        <div className="about-bento">
-          <div className="about-photo-card" data-aos="fade-up">
-            <img src={aboutImage} alt="Issa Al-Alali" />
-          </div>
+        {/* The red thread settles here and becomes the rule under the headline. */}
+        <div className="about-thread" data-thread aria-hidden="true"></div>
 
-          <div className="about-copy-card" data-aos="fade-up" data-aos-delay="80">
-            <span className="about-kicker">
-              AI/Data Engineer · Master&apos;s in AI &amp; Data Engineering
-            </span>
-            <h3>
+        <div className="about-body">
+          <div className="about-lead" data-quiet="0.95">
+            <h3 data-split>
               Building reliable, maintainable data systems — from ingestion to
               analytics.
             </h3>
+            <p className="about-kicker">
+              AI/Data Engineer · Master&apos;s in AI &amp; Data Engineering
+            </p>
+          </div>
+
+          <div className="about-copy" data-quiet="0.95">
             <p>
               Data Engineer with a software engineering background and 4+ years
               of development experience. Currently building automated data
@@ -38,26 +42,32 @@ const About = () => {
               University, I combine strong backend and mobile fundamentals with
               modern data engineering and applied ML workflows.
             </p>
+          </div>
 
-            <div className="about-education">
-              <div className="education-item">
-                <div className="edu-left">
-                  <span className="edu-degree">
-                    Master&apos;s in Artificial Intelligence and Data Engineering
-                  </span>
-                  <span className="edu-school">Lebanese University</span>
-                </div>
-                <span className="edu-date">SEP 2026</span>
-              </div>
-              <div className="education-item">
-                <div className="edu-left">
-                  <span className="edu-degree">
-                    Bachelor of Science in Computer Science (B.Sc.)
-                  </span>
-                  <span className="edu-school">Lebanese University</span>
-                </div>
-                <span className="edu-date">SEP 2024</span>
-              </div>
+          <div className="about-photo">
+            <img
+              src={aboutImage}
+              alt="Issa Al-Alali"
+              width="1000"
+              height="633"
+              loading="lazy"
+            />
+          </div>
+
+          <div className="about-education" data-quiet="0.95">
+            <div className="education-item">
+              <span className="edu-date">SEP 2026</span>
+              <span className="edu-degree">
+                Master&apos;s in Artificial Intelligence and Data Engineering
+              </span>
+              <span className="edu-school">Lebanese University</span>
+            </div>
+            <div className="education-item">
+              <span className="edu-date">SEP 2024</span>
+              <span className="edu-degree">
+                Bachelor of Science in Computer Science (B.Sc.)
+              </span>
+              <span className="edu-school">Lebanese University</span>
             </div>
           </div>
         </div>

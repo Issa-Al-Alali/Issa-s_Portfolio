@@ -7,12 +7,14 @@ This is my personal portfolio website, built to showcase my skills and projects.
 - **Responsive Design**: Looks great on all devices, from mobile phones to desktops.
 - **Fast & Performant**: Built with Vite for a super-fast development experience and optimized production builds.
 - **Component-Based**: Developed with React, using reusable components for a clean and maintainable codebase.
-- **Styled with Emotion**: Utilizes Emotion for powerful and expressive CSS-in-JS styling.
+- **One particle system**: A Three.js scene with custom shaders morphs as you scroll (`src/scene`), driven by GSAP ScrollTrigger and Lenis (`src/motion`).
+- **Readable without JavaScript**: The build prerenders the page into `dist/index.html`.
 
 ## 🛠️ Tech Stack
 
 - **Frontend:** React, Vite
-- **Styling:** Emotion
+- **Styling:** CSS
+- **Motion:** Three.js, GSAP, Lenis
 - **Linting:** ESLint
 - **Deployment:** GitHub Pages via `gh-pages`
 

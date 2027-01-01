@@ -1,378 +1,332 @@
-/* ===== Obsidian Systems Hero Section ===== */
+/* The stage must leave z-index 0 to the particle canvas behind it. */
 .hero {
   position: relative;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  padding: 6.5rem 0 3.5rem;
 }
 
-.hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
-  gap: 3rem;
-  align-items: center;
+.hero-stage {
+  /* Widest size that fits across, unless the screen is too short for two lines */
+  --name: min(calc((100vw - 2 * var(--gutter)) / 5.96), calc((100svh - 365px) / 1.42));
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 580px;
+  overflow: hidden;
+  overflow: clip;
 }
 
-/* Status Pill */
-.status-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  padding: 0.35rem 0.85rem;
-  border-radius: var(--radius-full);
-  background: var(--color-background-card);
-  border: 1px solid var(--color-border-default);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--color-text-secondary);
-  margin-bottom: 1.4rem;
+@media (min-width: 900px) and (pointer: fine) {
+  .motion .hero-track {
+    height: 185vh;
+  }
+
+  .motion .hero-stage {
+    position: sticky;
+    top: 0;
+  }
 }
 
-.status-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent-emerald);
-  box-shadow: 0 0 0 3px rgba(var(--accent-emerald-rgb), 0.18);
-  flex-shrink: 0;
+/* --- Name ------------------------------------------------------------- */
+.hero-name {
+  --fs: var(--name);
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  font-weight: 900;
+  font-stretch: 125%;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  line-height: 0.76;
+  pointer-events: none;
 }
 
-.hero-title {
-  font-family: var(--font-display);
-  font-size: clamp(2.65rem, 5.4vw, 4.25rem);
-  font-weight: 700;
-  line-height: 1.04;
-  letter-spacing: -0.04em;
-  color: var(--color-heading);
-  margin-bottom: 0.85rem;
+.hero-name-line {
+  position: absolute;
+  z-index: 2;
+  left: calc(var(--gutter) - 0.03em);
+  white-space: nowrap;
+  font-size: var(--fs);
+  padding-block: 0.02em;
+}
+
+.hero-name-line:first-child {
+  top: 96px;
+  font-size: calc(var(--fs) * 1.1);
+}
+
+.hero-name-line:last-child {
+  bottom: 40px;
+}
+
+/* --- Portrait ----------------------------------------------------------- */
+.hero-photo {
+  position: absolute;
+  z-index: 1;
+  top: 9.5svh;
+  left: 70%;
+  height: 116svh;
+  width: auto;
+  max-width: none;
+  aspect-ratio: 330 / 490;
+  transform: translateX(-48%);
+  filter: grayscale(1) contrast(1.1);
+  /* Fallback photo: dissolves before it reaches the surname. */
+  -webkit-mask: linear-gradient(#000 40%, transparent 58%);
+  mask: linear-gradient(#000 40%, transparent 58%);
+}
+
+/* With WebGL the dots are the portrait; the photo shows through at the cursor. */
+.gl .hero-photo {
+  filter: none;
+  opacity: var(--reveal, 0);
+  -webkit-mask: radial-gradient(circle var(--lens, 190px) at var(--mx, 0) var(--my, 0), #000 72%, transparent 100%);
+  mask: radial-gradient(circle var(--lens, 190px) at var(--mx, 0) var(--my, 0), #000 72%, transparent 100%);
+}
+
+/* --- Copy ---------------------------------------------------------------- */
+.hero-copy {
+  position: absolute;
+  z-index: 3;
+  left: var(--gutter);
+  top: calc(96px + var(--name) * 0.82 + 4svh);
+  width: min(46vw, 640px);
+}
+
+.hero-status {
+  font-weight: 500;
+  color: var(--color-text-default);
 }
 
 .hero-role {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  font-family: var(--font-mono);
-  font-size: clamp(0.95rem, 1.6vw, 1.15rem);
-  font-weight: 500;
-  color: var(--primary);
-  min-height: 1.8rem;
-  margin-bottom: 1.35rem;
-}
-
-.role-prompt {
-  color: var(--color-text-muted);
-  user-select: none;
+  margin-top: 0.3rem;
+  min-height: 1.2em;
+  font-size: clamp(1.35rem, 2.3vw, 2.3rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--color-heading);
 }
 
 .typewriter-cursor {
   display: inline-block;
-  margin-left: 2px;
-  color: var(--primary);
+  width: 0.09em;
+  height: 0.95em;
+  margin-left: 0.08em;
+  vertical-align: -0.12em;
+  background: var(--accent);
   animation: blink-cursor 1s steps(1) infinite;
 }
 
 @keyframes blink-cursor {
-  0%,
-  49% {
-    opacity: 1;
-  }
-  50%,
-  100% {
+  50% {
     opacity: 0;
   }
-}
-
-.hero-summary {
-  font-size: 1.02rem;
-  line-height: 1.72;
-  color: var(--color-text-secondary);
-  max-width: 560px;
-  margin-bottom: 2rem;
-}
-
-.hero-summary strong {
-  color: var(--color-heading);
-  font-weight: 600;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-bottom: 1.75rem;
+  margin-top: clamp(1.1rem, 3svh, 2rem);
+}
+
+.hero-caption {
+  position: absolute;
+  z-index: 3;
+  right: var(--gutter);
+  top: 96px;
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}
+
+/* --- Ledger ---------------------------------------------------------------- */
+.hero-ledger {
+  position: relative;
+  z-index: 1;
+  padding-top: 7vh;
+  padding-bottom: 12vh;
+}
+
+.hero-summary {
+  max-width: 25em;
+  font-size: clamp(1.35rem, 2.9vw, 2.9rem);
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  color: var(--color-heading);
+}
+
+.hero-summary strong {
+  font-weight: 800;
+  color: var(--accent-text);
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  gap: 2rem;
+  margin-top: 20vh;
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+}
+
+.metric-value {
+  font-size: clamp(3rem, 7.4vw, 8rem);
+  font-weight: 900;
+  font-stretch: 112%;
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+  color: var(--color-heading);
+}
+
+.metric-label {
+  margin-top: 0.9rem;
+  font-weight: 700;
+  color: var(--color-heading);
+}
+
+.metric-sub {
+  font-size: 0.92rem;
+  color: var(--color-text-secondary);
+}
+
+.hero-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 3rem;
+  margin-top: 16vh;
+}
+
+.telemetry {
+  width: min(100%, 560px);
+}
+
+.telemetry-header,
+.telemetry-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.telemetry-header {
+  padding-bottom: 0.8rem;
+  font-weight: 700;
+  color: var(--color-heading);
+}
+
+.telemetry-status {
+  color: var(--accent-text);
+}
+
+.telemetry-row {
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--color-border-strong);
+}
+
+.telemetry-row dt {
+  color: var(--color-text-secondary);
+}
+
+.telemetry-row dd {
+  font-weight: 500;
+  text-align: right;
+  color: var(--color-heading);
 }
 
 .hero-social {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.55rem;
+  gap: 0.6rem;
 }
 
 .hero-phone {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  margin-left: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--color-text-muted);
+  gap: 0.5rem;
+  margin-left: 0.8rem;
+  font-weight: 500;
+  color: var(--color-heading);
 }
 
 .hero-phone i {
-  font-size: 0.72rem;
-  color: var(--primary);
+  font-size: 0.8em;
+  color: var(--accent-text);
 }
 
-/* ===== Right Column: Portrait + System Telemetry Card ===== */
-.profile-bento {
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-}
-
-.portrait-frame {
-  position: relative;
-  border-radius: var(--radius-xl);
-  overflow: hidden;
-  border: 1px solid var(--color-border-default);
-  background: var(--color-background-card);
-  box-shadow: var(--shadow-lg);
-}
-
-.portrait-stage {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 3.3;
-  overflow: hidden;
-  background:
-    radial-gradient(
-      circle at 50% 42%,
-      rgba(var(--primary-rgb), 0.16),
-      transparent 62%
-    ),
-    radial-gradient(var(--grid-dot-color) 1px, transparent 1px),
-    linear-gradient(
-      180deg,
-      var(--color-background-elevated) 0%,
-      var(--color-background-card) 100%
-    );
-  background-size: 100% 100%, 20px 20px, 100% 100%;
-}
-
-.portrait-stage img {
-  position: absolute;
-  height: 185%;
-  width: auto;
-  max-width: none;
-  top: -42%;
-  left: 50%;
-  transform: translateX(-52.6%);
-  object-fit: contain;
-  display: block;
-}
-
-.portrait-caption {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.55rem 0.9rem;
-  border-top: 1px solid var(--color-border-default);
-  background: var(--color-background-card);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--color-text-muted);
-}
-
-.caption-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--primary);
-}
-
-.telemetry-card {
-  border-radius: var(--radius-xl);
-  border: 1px solid var(--color-border-default);
-  background: var(--color-background-card);
-  overflow: hidden;
-  box-shadow: var(--shadow-md);
-}
-
-.telemetry-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.65rem 0.95rem;
-  border-bottom: 1px solid var(--color-border-default);
-  background: var(--color-background-elevated);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-}
-
-.telemetry-title {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  color: var(--color-text-secondary);
-  font-weight: 600;
-}
-
-.telemetry-title i {
-  color: var(--primary);
-  font-size: 0.66rem;
-}
-
-.telemetry-status {
-  font-size: 0.64rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--accent-emerald);
-  padding: 0.16rem 0.48rem;
-  border-radius: var(--radius-full);
-  background: rgba(var(--accent-emerald-rgb), 0.12);
-  border: 1px solid rgba(var(--accent-emerald-rgb), 0.25);
-}
-
-.telemetry-body {
-  padding: 0.55rem 0.95rem;
-  display: flex;
-  flex-direction: column;
-}
-
-.telemetry-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.42rem 0;
-  border-bottom: 1px dashed var(--color-border-default);
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-}
-
-.telemetry-row:last-child {
-  border-bottom: none;
-}
-
-.telemetry-key {
-  color: var(--color-text-muted);
-  flex-shrink: 0;
-}
-
-.telemetry-val {
-  color: var(--color-heading);
-  text-align: right;
-  font-weight: 500;
-}
-
-.telemetry-val.accent {
-  color: var(--primary);
-}
-
-/* ===== Engineering Metrics Strip ===== */
-.metrics-strip {
-  margin-top: 3.5rem;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  border: 1px solid var(--color-border-default);
-  border-radius: var(--radius-xl);
-  background: var(--color-background-card);
-  overflow: hidden;
-}
-
-.metric-card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.18rem;
-  padding: 1.25rem 1.4rem;
-  border-right: 1px solid var(--color-border-default);
-  transition: background-color var(--transition-fast);
-}
-
-.metric-card:last-child {
-  border-right: none;
-}
-
-.metric-card:hover {
-  background: var(--color-background-elevated);
-}
-
-.metric-value {
-  font-family: var(--font-display);
-  font-size: 1.65rem;
-  font-weight: 700;
-  color: var(--color-heading);
-  letter-spacing: -0.03em;
-  line-height: 1.15;
-}
-
-.metric-label {
-  font-size: 0.84rem;
-  font-weight: 600;
-  color: var(--color-text-default);
-}
-
-.metric-sub {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--color-text-muted);
-}
-
-/* ===== Responsive ===== */
-@media (max-width: 960px) {
-  .hero {
-    min-height: auto;
-    padding: 5.5rem 0 3rem;
+/* --- Small screens: no sticky, portrait between the two name lines ----------- */
+@media (max-width: 899px) {
+  .hero-stage {
+    height: auto;
+    min-height: 0;
+    padding-bottom: 3rem;
   }
 
-  .hero-grid {
-    grid-template-columns: 1fr;
-    gap: 2.25rem;
+  .hero-name {
+    --fs: calc((100vw - 2 * var(--gutter)) / 5.96);
+    position: relative;
+    inset: auto;
+    height: calc(84px + min(118vw, 66svh));
   }
 
-  .portrait-stage {
-    aspect-ratio: 16 / 11;
+  .hero-name-line:first-child {
+    top: 84px;
+    font-size: calc(var(--fs) * 1.93);
   }
 
-  .metrics-strip {
+  .hero-name-line:last-child {
+    bottom: 0;
+  }
+
+  .hero-photo {
+    top: calc(84px + 15vw);
+    left: 56%;
+    height: min(128vw, 74svh);
+  }
+
+  .hero-copy {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: auto;
+    margin: 1.6rem var(--gutter) 0;
+  }
+
+  .hero-caption {
+    display: none;
+  }
+
+  .hero-ledger {
+    padding-top: 9vh;
+  }
+
+  .metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin-top: 2.5rem;
+    gap: 2.6rem 1.2rem;
+    margin-top: 16vh;
   }
 
-  .metric-card:nth-child(2) {
-    border-right: none;
-  }
-
-  .metric-card:nth-child(1),
-  .metric-card:nth-child(2) {
-    border-bottom: 1px solid var(--color-border-default);
+  .hero-meta {
+    margin-top: 12vh;
   }
 }
 
 @media (max-width: 520px) {
-  .hero-actions {
-    flex-direction: column;
-    align-items: stretch;
+  .hero-actions > * {
+    flex: 1 1 100%;
   }
 
   .hero-phone {
-    margin-left: 0;
     width: 100%;
-    margin-top: 0.3rem;
+    margin: 0.4rem 0 0;
   }
 
-  .metrics-strip {
-    grid-template-columns: 1fr;
-  }
-
-  .metric-card {
-    border-right: none;
-    border-bottom: 1px solid var(--color-border-default);
-  }
-
-  .metric-card:last-child {
-    border-bottom: none;
+  .telemetry-row {
+    font-size: 0.92rem;
   }
 }

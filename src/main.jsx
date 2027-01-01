@@ -1,10 +1,16 @@
 import React from "react";
-import ReactDOM from "react-dom/client";
-import App from "./App";
+import { createRoot, hydrateRoot } from "react-dom/client";
+import "@fontsource-variable/archivo/wdth.css";
 import "./global.css";
+import App from "./App";
 
-ReactDOM.createRoot(document.getElementById("root")).render(
+const root = document.getElementById("root");
+const app = (
   <React.StrictMode>
     <App />
   </React.StrictMode>
 );
+
+// Production HTML is prerendered (scripts/prerender.mjs); dev starts empty.
+if (root.firstElementChild) hydrateRoot(root, app);
+else createRoot(root).render(app);

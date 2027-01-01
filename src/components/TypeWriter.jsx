@@ -1,40 +1,34 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useEffect, useState } from "react";
 
+/* Starts on a complete word so the text is readable before scripts run. */
 const TypeWriter = ({ words, speed = 80, deleteSpeed = 40, pause = 2000 }) => {
-  const [text, setText] = useState("");
-  const [wordIndex, setWordIndex] = useState(0);
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  const tick = useCallback(() => {
-    const currentWord = words[wordIndex];
-
-    if (isDeleting) {
-      setText(currentWord.substring(0, text.length - 1));
-    } else {
-      setText(currentWord.substring(0, text.length + 1));
-    }
-
-    if (!isDeleting && text === currentWord) {
-      setTimeout(() => setIsDeleting(true), pause);
-      return;
-    }
-
-    if (isDeleting && text === "") {
-      setIsDeleting(false);
-      setWordIndex((prev) => (prev + 1) % words.length);
-      return;
-    }
-  }, [text, wordIndex, isDeleting, words, pause]);
+  const [{ index, length, deleting }, setState] = useState({
+    index: 0,
+    length: words[0].length,
+    deleting: false,
+  });
+  const word = words[index];
 
   useEffect(() => {
-    const timer = setTimeout(tick, isDeleting ? deleteSpeed : speed);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const full = !deleting && length === word.length;
+    const timer = setTimeout(
+      () =>
+        setState((s) => {
+          if (full) return { ...s, deleting: true };
+          if (s.deleting && s.length === 0)
+            return { index: (s.index + 1) % words.length, length: 0, deleting: false };
+          return { ...s, length: s.length + (s.deleting ? -1 : 1) };
+        }),
+      full ? pause : deleting ? deleteSpeed : speed
+    );
     return () => clearTimeout(timer);
-  }, [tick, isDeleting, deleteSpeed, speed]);
+  }, [index, length, deleting, word, words, speed, deleteSpeed, pause]);
 
   return (
     <span className="typewriter-text">
-      {text}
-      <span className="typewriter-cursor">|</span>
+      {word.slice(0, length)}
+      <span className="typewriter-cursor" aria-hidden="true"></span>
     </span>
   );
 };

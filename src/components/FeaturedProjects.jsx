@@ -69,88 +69,69 @@ const featuredProjects = [
 
 const FeaturedProjects = () => {
   return (
-    <section id="featured" className="section featured-projects">
-      <div className="container">
-        <div className="section-header" data-aos="fade-up">
-          <span className="section-tag">04 / Architecture</span>
-          <h2 className="section-title">Featured Data &amp; AI Pipelines</h2>
-          <p className="section-subtitle">
-            Selected end-to-end systems illustrated as asset-lineage DAGs.
-          </p>
-        </div>
+    <section id="featured" className="arch">
+      <header className="arch-header container">
+        <span className="section-tag">04 / Architecture</span>
+        <h2 className="display" data-split data-quiet="0.8">
+          Featured Data &amp; AI Pipelines
+        </h2>
+        <p className="arch-intro" data-quiet="0.95">
+          Selected end-to-end systems illustrated as asset-lineage DAGs.
+        </p>
+      </header>
 
-        <div className="featured-grid">
-          {featuredProjects.map((project, index) => (
-            <article
-              key={project.id}
-              className="featured-card"
-              data-aos="fade-up"
-              data-aos-delay={60 * index}
-            >
-              <div className="featured-card-header">
-                <div className="featured-meta-row">
-                  <span className="featured-dag-id">{project.id}</span>
-                  <span className="featured-tag">{project.tag}</span>
-                </div>
-                <h3>{project.title}</h3>
-                <p>{project.description}</p>
+      {featuredProjects.map((project) => (
+        <article key={project.id} className="arch-project">
+          <div className="arch-stage container">
+            <div className="arch-copy" data-quiet="0.95">
+              <p className="arch-meta">
+                <span className="arch-tag">{project.tag}</span>
+                <span>{project.id}</span>
+              </p>
+              <h3>{project.title}</h3>
+              <p className="arch-description">{project.description}</p>
+              <ul className="arch-highlights">
+                {project.highlights.map((h) => (
+                  <li key={h}>{h}</li>
+                ))}
+              </ul>
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-secondary"
+                aria-label={`View Repository: ${project.title}`}
+                data-magnetic
+              >
+                <i className="fab fa-github" aria-hidden="true"></i>
+                View Repository
+              </a>
+            </div>
+
+            {/* Particles build each step of the pipeline in this space. */}
+            <div className="arch-figure" aria-hidden="true"></div>
+
+            <div className="arch-lineage" data-quiet="0.6">
+              <p className="arch-bar">
+                <span>lineage_graph</span>
+                <span>{project.orchestrator}</span>
+              </p>
+              <div className="arch-track">
+                <span className="arch-rail" aria-hidden="true"></span>
+                <ol className="arch-nodes">
+                {project.architecture.map((step) => (
+                  <li key={step.label} className="arch-node">
+                    <span className="arch-kind">{step.kind}</span>
+                    <strong>{step.label}</strong>
+                    <span className="arch-sub">{step.sub}</span>
+                  </li>
+                ))}
+                </ol>
               </div>
-
-              <div className="arch-canvas">
-                <div className="arch-canvas-bar">
-                  <span className="arch-label">
-                    <i className="fas fa-project-diagram"></i>
-                    lineage_graph
-                  </span>
-                  <span className="arch-orchestrator">
-                    <span className="arch-run-dot"></span>
-                    {project.orchestrator}
-                  </span>
-                </div>
-
-                <div className="arch-flow">
-                  {project.architecture.map((step, i) => (
-                    <React.Fragment key={step.label}>
-                      <div className="dag-node">
-                        <div className="dag-node-kind">{step.kind}</div>
-                        <div className="dag-node-body">
-                          <strong>{step.label}</strong>
-                          <span>{step.sub}</span>
-                        </div>
-                      </div>
-                      {i < project.architecture.length - 1 && (
-                        <div className="dag-edge" aria-hidden="true">
-                          <span className="dag-edge-line"></span>
-                          <i className="fas fa-chevron-right"></i>
-                        </div>
-                      )}
-                    </React.Fragment>
-                  ))}
-                </div>
-              </div>
-
-              <div className="featured-card-footer">
-                <div className="featured-highlights">
-                  {project.highlights.map((h) => (
-                    <span key={h} className="featured-highlight-pill">
-                      {h}
-                    </span>
-                  ))}
-                </div>
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-secondary btn-compact"
-                >
-                  <i className="fab fa-github"></i>
-                  View Repository
-                </a>
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
+            </div>
+          </div>
+        </article>
+      ))}
     </section>
   );
 };

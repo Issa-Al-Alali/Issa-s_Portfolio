@@ -11,14 +11,19 @@ import Projects from "./components/Projects";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import ScrollProgress from "./components/ScrollProgress";
-import NeuralBackground from "./components/NeuralBackground";
+import Scene from "./components/Scene";
+import Cursor from "./components/Cursor";
 
 function App() {
   const { theme, toggleTheme } = useApp();
 
   return (
     <>
-      <NeuralBackground />
+      <a href="#about" className="skip-link">
+        Skip to content
+      </a>
+      <Scene theme={theme} />
+      <Cursor />
       <ScrollProgress />
       <Header theme={theme} toggleTheme={toggleTheme} />
       <main>

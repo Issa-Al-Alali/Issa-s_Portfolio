@@ -1,0 +1,29 @@
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1100;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+}
+
+.cursor.on {
+  opacity: 1;
+}
+
+.cursor::before {
+  content: "";
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  margin: -15px;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  transition: transform var(--transition-slow), border-width var(--transition-slow);
+}
+
+.cursor.open::before {
+  transform: scale(1.9);
+  border-width: 1px;
+}

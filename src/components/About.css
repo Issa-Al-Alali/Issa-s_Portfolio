@@ -1,134 +1,110 @@
-/* ===== About Bento Section ===== */
-.about-bento {
+.about {
+  position: relative;
+  z-index: 1;
+  padding: 22vh 0 18vh;
+}
+
+.about-header .section-tag {
+  margin-bottom: 1.4rem;
+}
+
+.about-thread {
+  height: 4px;
+  margin: clamp(1.6rem, 4vh, 3rem) 0 clamp(3rem, 9vh, 6rem);
+}
+
+/* Without the particle scene, a plain line stands in for the thread. */
+html:not(.gl) .about-thread,
+html:not(.motion) .about-thread {
+  background: var(--accent);
+}
+
+.about-body {
   display: grid;
-  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
-  gap: 1.5rem;
-  align-items: stretch;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(3.5rem, 10vh, 7rem) clamp(1rem, 2vw, 2rem);
 }
 
-.about-photo-card {
-  border-radius: var(--radius-xl);
-  overflow: hidden;
-  border: 1px solid var(--color-border-default);
-  background: var(--color-background-card);
+.about-lead {
+  grid-column: 1 / 8;
 }
 
-.about-photo-card img {
-  width: 100%;
-  height: 100%;
-  min-height: 280px;
-  object-fit: cover;
-  object-position: center top;
-  display: block;
-}
-
-.about-copy-card {
-  border-radius: var(--radius-xl);
-  border: 1px solid var(--color-border-default);
-  background: var(--color-background-card);
-  padding: 2rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
+.about-lead h3 {
+  font-size: clamp(1.6rem, 3.3vw, 3.3rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
 }
 
 .about-kicker {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
+  margin-top: 1.5rem;
   font-weight: 600;
-  color: var(--primary);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  color: var(--accent-text);
 }
 
-.about-copy-card h3 {
-  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
-  font-weight: 700;
-  line-height: 1.25;
+.about-copy {
+  grid-column: 8 / 13;
+  display: grid;
+  gap: 1.2rem;
+  font-size: 1.06rem;
+  line-height: 1.62;
+}
+
+.about-copy strong {
   color: var(--color-heading);
 }
 
-.about-copy-card p {
-  font-size: 0.95rem;
-  line-height: 1.72;
-  color: var(--color-text-secondary);
+.about-photo {
+  grid-column: 1 / 7;
+  background: var(--ink-deep);
 }
 
-.about-copy-card strong {
-  color: var(--color-heading);
-  font-weight: 600;
+/* Blue stock image, reprinted in the site's own ink. */
+.about-photo img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.15);
 }
 
 .about-education {
-  margin-top: auto;
-  padding-top: 0.75rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
+  grid-column: 8 / 13;
+  align-self: end;
+  display: grid;
+  gap: 2.4rem;
 }
 
 .education-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.85rem 1rem;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--color-border-default);
-  background: var(--color-background-elevated);
-  transition: border-color var(--transition-fast);
+  display: grid;
+  gap: 0.25rem;
 }
 
-.education-item:hover {
-  border-color: rgba(var(--primary-rgb), 0.35);
-}
-
-.edu-left {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
+.edu-date {
+  font-size: clamp(1.8rem, 3vw, 3rem);
+  font-weight: 900;
+  font-stretch: 112%;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  color: var(--color-heading);
 }
 
 .edu-degree {
-  font-size: 0.9rem;
+  margin-top: 0.6rem;
+  font-size: 1.06rem;
   font-weight: 600;
   color: var(--color-heading);
 }
 
 .edu-school {
-  font-size: 0.8rem;
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
 }
 
-.edu-date {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 600;
-  color: var(--primary);
-  padding: 0.25rem 0.55rem;
-  border-radius: var(--radius-sm);
-  background: rgba(var(--primary-rgb), 0.08);
-  border: 1px solid rgba(var(--primary-rgb), 0.18);
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-@media (max-width: 820px) {
-  .about-bento {
-    grid-template-columns: 1fr;
+@media (max-width: 899px) {
+  .about {
+    padding: 14vh 0 12vh;
   }
 
-  .about-photo-card img {
-    max-height: 320px;
-  }
-
-  .about-copy-card {
-    padding: 1.5rem;
-  }
-
-  .education-item {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.5rem;
+  .about-body > * {
+    grid-column: 1 / -1;
   }
 }
