@@ -1,6 +1,29 @@
 import React, { useState } from "react";
 import "./Contact.css";
 
+const socials = [
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/issaalalali",
+    icon: "fab fa-linkedin-in",
+  },
+  {
+    label: "GitHub",
+    href: "https://github.com/Issa-Al-Alali",
+    icon: "fab fa-github",
+  },
+  {
+    label: "WhatsApp",
+    href: "https://wa.link/3vpw42",
+    icon: "fab fa-whatsapp",
+  },
+  {
+    label: "Udemy",
+    href: "https://www.udemy.com/user/issa-al-alali/",
+    icon: "fas fa-book",
+  },
+];
+
 const Contact = () => {
   const [copied, setCopied] = useState(false);
 
@@ -15,15 +38,17 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="section contact">
+    <section id="contact" className="contact">
       <div className="container">
-        <div className="section-header" data-aos="fade-up">
-          <span className="section-tag">07 / Contact</span>
-          <h2 className="section-title">Let&apos;s Connect</h2>
-        </div>
+        <span className="section-tag" data-quiet="0.95">07 / Contact</span>
+        <h2 className="contact-title">
+          Let&apos;s Connect
+          {/* Every particle on the page ends up here, as the full stop. */}
+          <span className="contact-dot" aria-hidden="true"></span>
+        </h2>
 
-        <div className="contact-bento">
-          <div className="contact-intro-card" data-aos="fade-up">
+        <div className="contact-body">
+          <div className="contact-intro">
             <h3>Open to data engineering, AI systems, and collaboration.</h3>
             <p>
               Feel free to reach out for technical discussions, opportunities,
@@ -31,99 +56,78 @@ const Contact = () => {
             </p>
 
             <div className="contact-actions">
-              <a href="mailto:issa.al.alali@gmail.com" className="btn-primary">
-                <i className="fas fa-envelope"></i>
+              <a
+                href="mailto:issa.al.alali@gmail.com"
+                className="btn-primary"
+                data-magnetic
+              >
+                <i className="fas fa-envelope" aria-hidden="true"></i>
                 Send Email
               </a>
               <button
                 type="button"
                 onClick={handleCopyEmail}
                 className="btn-secondary"
+                data-magnetic
               >
-                <i className={`fas ${copied ? "fa-check" : "fa-copy"}`}></i>
-                {copied ? "Copied!" : "Copy Address"}
+                <i
+                  className={`fas ${copied ? "fa-check" : "fa-copy"}`}
+                  aria-hidden="true"
+                ></i>
+                <span aria-live="polite">
+                  {copied ? "Copied!" : "Copy Address"}
+                </span>
               </button>
             </div>
 
             <div className="contact-social">
-              <a
-                href="https://www.linkedin.com/in/issaalalali"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="social-link"
-                aria-label="LinkedIn"
-                title="LinkedIn"
-              >
-                <i className="fab fa-linkedin-in"></i>
-              </a>
-              <a
-                href="https://github.com/Issa-Al-Alali"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="social-link"
-                aria-label="GitHub"
-                title="GitHub"
-              >
-                <i className="fab fa-github"></i>
-              </a>
-              <a
-                href="https://wa.link/3vpw42"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="social-link"
-                aria-label="WhatsApp"
-                title="WhatsApp"
-              >
-                <i className="fab fa-whatsapp"></i>
-              </a>
-              <a
-                href="https://www.udemy.com/user/issa-al-alali/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="social-link"
-                aria-label="Udemy"
-                title="Udemy"
-              >
-                <i className="fas fa-book"></i>
-              </a>
+              {socials.map(({ label, href, icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="social-link"
+                  aria-label={label}
+                  title={label}
+                  data-magnetic
+                >
+                  <i className={icon} aria-hidden="true"></i>
+                </a>
+              ))}
             </div>
           </div>
 
-          <div
-            className="contact-details-card"
-            data-aos="fade-up"
-            data-aos-delay="80"
-          >
-            <div className="details-header">
-              <span>contact.endpoints</span>
-              <span className="details-dot"></span>
-            </div>
-
-            <div className="details-list">
-              <a
-                href="mailto:issa.al.alali@gmail.com"
-                className="detail-row"
-              >
-                <span className="detail-key">email</span>
-                <span className="detail-val">issa.al.alali@gmail.com</span>
-              </a>
-              <a href="tel:+96170144631" className="detail-row">
-                <span className="detail-key">phone</span>
-                <span className="detail-val">+961 70 144 631</span>
-              </a>
-              <div className="detail-row">
-                <span className="detail-key">location</span>
-                <span className="detail-val">Zahle / Beirut, Lebanon</span>
+          <div className="contact-details">
+            <p className="details-title">contact.endpoints</p>
+            <dl>
+              <div>
+                <dt>email</dt>
+                <dd>
+                  <a href="mailto:issa.al.alali@gmail.com">
+                    issa.al.alali@gmail.com
+                  </a>
+                </dd>
               </div>
-              <div className="detail-row">
-                <span className="detail-key">languages</span>
-                <span className="detail-val">AR · EN · ES (beginner)</span>
+              <div>
+                <dt>phone</dt>
+                <dd>
+                  <a href="tel:+96170144631">+961 70 144 631</a>
+                </dd>
               </div>
-              <div className="detail-row">
-                <span className="detail-key">timezone</span>
-                <span className="detail-val">UTC+2 / UTC+3 (EET)</span>
+              <div>
+                <dt>location</dt>
+                <dd>Zahle / Beirut, Lebanon</dd>
               </div>
-            </div>
+              <div>
+                <dt>languages</dt>
+                <dd>AR · EN · ES (beginner)</dd>
+              </div>
+              <div>
+                <dt>timezone</dt>
+                <dd>UTC+2 / UTC+3 (EET)</dd>
+              </div>
+            </dl>
           </div>
         </div>
       </div>

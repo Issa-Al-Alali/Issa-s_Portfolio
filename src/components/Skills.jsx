@@ -88,7 +88,7 @@ const Skills = () => {
   return (
     <section id="skills" className="stack">
       <header className="stack-header container">
-        <span className="section-tag">02 / Technical Stack</span>
+        <span className="section-tag" data-quiet="0.95">02 / Technical Stack</span>
         <h2 className="display" data-split data-quiet="0.8">
           Tools &amp; Capabilities
         </h2>

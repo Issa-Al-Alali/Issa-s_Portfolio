@@ -1,6 +1,5 @@
 /* ===== The Red Thread: design tokens =====
-   Ink, cool paper, one signal red. Older sections still read the
-   --color-* / --primary names, so those map onto the same palette. */
+   Ink, cool paper, one signal red. */
 :root {
   --ink-deep: #131214;
   --accent: #e3122a;
@@ -8,52 +7,23 @@
   --on-accent: #ffffff;
 
   --primary: var(--accent-text);
-  --primary-dark: #9c0a1b;
   --primary-light: #e3122a;
   --primary-rgb: 227, 18, 42;
-  --accent-cyan: var(--accent);
-  --accent-cyan-rgb: 227, 18, 42;
-  --accent-emerald: var(--accent);
-  --accent-emerald-rgb: 227, 18, 42;
 
   --color-heading: #131214;
   --color-text-default: #2b2a2e;
   --color-text-secondary: #4a494f;
   --color-text-muted: #56555c;
   --color-background-default: #dfe2e6;
-  --color-background-alt: #d6dade;
   --color-background-card: #e8eaed;
   --color-background-elevated: #d3d7dc;
-  --color-border-default: rgba(19, 18, 20, 0.14);
   --color-border-strong: rgba(19, 18, 20, 0.28);
-  --color-background-hover: rgba(19, 18, 20, 0.06);
-  --grid-dot-color: transparent;
-  --error: #bd0c20;
 
   --gutter: clamp(20px, 2.8vw, 56px);
   --header-h: 72px;
-  --spacing-xs: 0.25rem;
-  --spacing-sm: 0.5rem;
-  --spacing-md: 1rem;
-  --spacing-lg: 1.5rem;
-  --spacing-xl: 2.5rem;
-  --spacing-2xl: 4rem;
-  --spacing-3xl: 6rem;
 
   --font-sans: "Archivo Variable", "Archivo", "Helvetica Neue", Arial, sans-serif;
   --font-display: var(--font-sans);
-  --font-mono: var(--font-sans);
-
-  --shadow-sm: none;
-  --shadow-md: none;
-  --shadow-lg: none;
-  --shadow-xl: none;
-  --radius-sm: 0;
-  --radius-md: 0;
-  --radius-lg: 0;
-  --radius-xl: 0;
-  --radius-2xl: 0;
-  --radius-full: 0;
 
   /* One easing family, three speeds (mirrors motion/system.js) */
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -66,27 +36,18 @@ body[data-theme="dark"] {
   --accent: #ff2b3a;
   --accent-text: #ff4653;
   --on-accent: #131214;
-  --primary-dark: #ff2b3a;
   --primary-light: #ff6b75;
   --primary-rgb: 255, 43, 58;
-  --accent-cyan-rgb: 255, 43, 58;
-  --accent-emerald-rgb: 255, 43, 58;
   --primary: var(--accent-text);
-  --accent-cyan: var(--accent);
-  --accent-emerald: var(--accent);
 
   --color-heading: #eceaec;
   --color-text-default: #d2d0d4;
   --color-text-secondary: #aeacb2;
   --color-text-muted: #98969d;
   --color-background-default: #131214;
-  --color-background-alt: #19181b;
   --color-background-card: #1b1a1d;
   --color-background-elevated: #232226;
-  --color-border-default: rgba(236, 234, 236, 0.14);
   --color-border-strong: rgba(236, 234, 236, 0.28);
-  --color-background-hover: rgba(236, 234, 236, 0.08);
-  --error: #ff4653;
 }
 
 /* ===== Base Reset ===== */
@@ -216,40 +177,12 @@ main {
   padding-inline: var(--gutter);
 }
 
-.section {
-  padding: var(--spacing-3xl) 0;
-  position: relative;
-  border-top: 1px solid var(--color-border-default);
-}
-
-.section-header {
-  margin-bottom: var(--spacing-2xl);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.65rem;
-}
-
 .section-tag {
   display: block;
+  width: fit-content;
   font-size: 1rem;
   font-weight: 600;
   color: var(--accent-text);
-}
-
-.section-title {
-  font-size: clamp(1.9rem, 3.2vw, 2.55rem);
-  font-weight: 700;
-  color: var(--color-heading);
-  line-height: 1.12;
-  letter-spacing: -0.03em;
-}
-
-.section-subtitle {
-  font-size: 0.98rem;
-  color: var(--color-text-secondary);
-  max-width: 600px;
-  line-height: 1.65;
 }
 
 /* Shared icon social button */
@@ -308,23 +241,6 @@ main {
 .btn-secondary:hover {
   background-size: 100% 100%;
   color: var(--color-background-default);
-}
-
-/* Dark mode skeleton override */
-body[data-theme="dark"] .image-skeleton {
-  background: linear-gradient(90deg, #1b1a1d 25%, #2a292d 50%, #1b1a1d 75%);
-  background-size: 200% 100%;
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-  .section {
-    padding: var(--spacing-2xl) 0;
-  }
-
-  .section-header {
-    margin-bottom: var(--spacing-xl);
-  }
 }
 
 /* Reduced motion */

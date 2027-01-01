@@ -1,13 +1,12 @@
 import React from "react";
 import "./About.css";
-import aboutImage from "../assets/Images/about.jpg";
 
 const About = () => {
   return (
     <section id="about" className="about">
       <div className="container">
         <header className="about-header">
-          <span className="section-tag">01 / About</span>
+          <span className="section-tag" data-quiet="0.95">01 / About</span>
           <h2 className="display" data-split data-quiet="0.6">
             Engineering Background
           </h2>
@@ -22,10 +21,11 @@ const About = () => {
               Building reliable, maintainable data systems — from ingestion to
               analytics.
             </h3>
-            <p className="about-kicker">
-              AI/Data Engineer · Master&apos;s in AI &amp; Data Engineering
-            </p>
           </div>
+
+          <p className="about-kicker" data-quiet="0.95">
+            AI/Data Engineer · Master&apos;s in AI &amp; Data Engineering
+          </p>
 
           <div className="about-copy" data-quiet="0.95">
             <p>
@@ -44,30 +44,24 @@ const About = () => {
             </p>
           </div>
 
-          <div className="about-photo">
-            <img
-              src={aboutImage}
-              alt="Issa Al-Alali"
-              width="1000"
-              height="633"
-              loading="lazy"
-            />
-          </div>
-
-          <div className="about-education" data-quiet="0.95">
-            <div className="education-item">
+          <div className="about-education">
+            <div className="education-item" data-quiet="0.95">
               <span className="edu-date">SEP 2026</span>
-              <span className="edu-degree">
-                Master&apos;s in Artificial Intelligence and Data Engineering
-              </span>
-              <span className="edu-school">Lebanese University</span>
+              <div className="edu-what">
+                <span className="edu-degree">
+                  Master&apos;s in Artificial Intelligence and Data Engineering
+                </span>
+                <span className="edu-school">Lebanese University</span>
+              </div>
             </div>
-            <div className="education-item">
+            <div className="education-item" data-quiet="0.95">
               <span className="edu-date">SEP 2024</span>
-              <span className="edu-degree">
-                Bachelor of Science in Computer Science (B.Sc.)
-              </span>
-              <span className="edu-school">Lebanese University</span>
+              <div className="edu-what">
+                <span className="edu-degree">
+                  Bachelor of Science in Computer Science (B.Sc.)
+                </span>
+                <span className="edu-school">Lebanese University</span>
+              </div>
             </div>
           </div>
         </div>

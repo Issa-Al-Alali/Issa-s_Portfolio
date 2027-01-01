@@ -26,72 +26,75 @@ html:not(.motion) .about-thread {
 }
 
 .about-lead {
-  grid-column: 1 / 8;
+  grid-column: 1 / 12;
 }
 
 .about-lead h3 {
-  font-size: clamp(1.6rem, 3.3vw, 3.3rem);
+  font-size: clamp(1.9rem, 4.9vw, 5.6rem);
   font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.035em;
+  line-height: 1.03;
+  letter-spacing: -0.045em;
 }
 
 .about-kicker {
-  margin-top: 1.5rem;
+  grid-column: 1 / 6;
+  justify-self: start;
+  align-self: start;
+  max-width: 17em;
+  font-size: 1.15rem;
   font-weight: 600;
+  line-height: 1.4;
   color: var(--accent-text);
 }
 
 .about-copy {
-  grid-column: 8 / 13;
+  grid-column: 6 / 13;
   display: grid;
-  gap: 1.2rem;
-  font-size: 1.06rem;
-  line-height: 1.62;
+  gap: 1.3rem;
+  max-width: 44em;
+  font-size: clamp(1.06rem, 1.3vw, 1.4rem);
+  line-height: 1.55;
 }
 
 .about-copy strong {
   color: var(--color-heading);
 }
 
-.about-photo {
-  grid-column: 1 / 7;
-  background: var(--ink-deep);
-}
-
-/* Blue stock image, reprinted in the site's own ink. */
-.about-photo img {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  filter: grayscale(1) contrast(1.15);
-}
-
+/* Two dates, set large enough to carry the section on their own. */
 .about-education {
-  grid-column: 8 / 13;
-  align-self: end;
+  grid-column: 1 / -1;
   display: grid;
-  gap: 2.4rem;
+  gap: clamp(2.5rem, 7vh, 5rem);
+  margin-top: 4vh;
 }
 
 .education-item {
   display: grid;
-  gap: 0.25rem;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  column-gap: clamp(1rem, 2vw, 2rem);
+  align-items: end;
 }
 
 .edu-date {
-  font-size: clamp(1.8rem, 3vw, 3rem);
+  font-size: clamp(3.4rem, 10.5vw, 13rem);
   font-weight: 900;
-  font-stretch: 112%;
-  line-height: 1;
-  letter-spacing: -0.045em;
+  font-stretch: 125%;
+  line-height: 0.8;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
   color: var(--color-heading);
 }
 
+.edu-what {
+  display: grid;
+  gap: 0.35rem;
+}
+
 .edu-degree {
-  margin-top: 0.6rem;
-  font-size: 1.06rem;
-  font-weight: 600;
+  font-size: clamp(1.1rem, 1.5vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
   color: var(--color-heading);
 }
 
@@ -106,5 +109,18 @@ html:not(.motion) .about-thread {
 
   .about-body > * {
     grid-column: 1 / -1;
+  }
+
+  .about-body {
+    row-gap: 2.6rem;
+  }
+
+  .education-item {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.2rem;
+  }
+
+  .edu-date {
+    font-size: 15.5vw;
   }
 }

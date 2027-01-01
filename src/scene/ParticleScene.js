@@ -15,6 +15,7 @@ import {
 } from "three";
 import { buildClusters } from "./clusters";
 import { FORM_COUNT, buildForm } from "./forms";
+import { LINE_STOPS } from "../motion/journey";
 import { samplePortrait } from "./portrait";
 import { MAX_QUIET, fragmentShader, vertexShader } from "./shaders";
 
@@ -29,7 +30,7 @@ const clamp01 = (v) => Math.min(1, Math.max(0, v));
 /* One persistent particle system. Scroll code writes to `state`; `render`
    reads the DOM for layout, so the scene always lines up with the page. */
 export class ParticleScene {
-  state = { intro: 0, morph: 0, calm: 0, fade: 1 };
+  state = { intro: 0, morph: 0, calm: 0 };
   pointer = { x: -999, y: -999, tx: -999, ty: -999, strength: 0, inside: false };
   time = 0;
 
@@ -69,6 +70,17 @@ export class ParticleScene {
       uLoop: { value: new Vector3(0, 0, 1) },
       uRule: { value: new Vector2() },
       uHot: { value: new Vector2(-1, 0) },
+      uLine: { value: 0 },
+      uStops: { value: Array.from({ length: LINE_STOPS }, () => new Vector2()) },
+      uLineTip: { value: 0 },
+      uLineWidth: { value: 20 },
+      uScroll: { value: 0 },
+      uGrid: { value: 0 },
+      uHang: { value: 0 },
+      uRope: { value: new Vector4(0, 0, 1, 0) },
+      uSlide: { value: 0 },
+      uPoint1: { value: 0 },
+      uDot: { value: new Vector3(0, 0, 1) },
       uForm: { value: 0 },
       uStep: { value: 0 },
       uFormBox: { value: new Vector3(0, 0, 1) },
@@ -88,7 +100,8 @@ export class ParticleScene {
     };
   }
 
-  async init({ src, photo, threadAnchor, pipeline, stack }) {
+  async init({ src, photo, threadAnchor, pipeline, stack, journey }) {
+    this.journey = journey;
     this.pipeline = pipeline;
     this.stack = stack;
     this.photo = photo;
@@ -159,12 +172,11 @@ export class ParticleScene {
     return { ink: rawColor(p.ink), accent: rawColor(p.accent), dark: p.dark };
   }
 
-  /* Returns true while the pipeline section is on screen. */
   layoutPipeline(origin, H) {
     const u = this.uniforms;
     const v = this.pipeline?.read(H, origin);
-    u.uForm.value = v?.fade > 0 ? v.weight : 0;
-    if (!(v?.fade > 0)) return 0;
+    u.uForm.value = v?.weight ?? 0;
+    if (!v || v.weight <= 0) return;
     this.geometry.setAttribute("aFrom", this.form(v.from));
     this.geometry.setAttribute("aTo", this.form(v.to));
     u.uStep.value = v.step;
@@ -175,7 +187,6 @@ export class ParticleScene {
       Math.sin(this.time * 0.32) * 0.3 - u.uTilt.value.x * 0.22,
       Math.sin(this.time * 0.23) * 0.08 + u.uTilt.value.y * 0.12
     );
-    return v.fade;
   }
 
   layoutStack(origin, H, dt) {
@@ -194,6 +205,23 @@ export class ParticleScene {
       hot.y *= 0.3;
     }
     hot.y += ((this.stack.hot >= 0 ? 1 : 0) - hot.y) * k;
+  }
+
+  layoutJourney(origin, H) {
+    const s = this.journey?.read(H, origin);
+    if (!s) return;
+    const u = this.uniforms;
+    u.uLine.value = s.line;
+    u.uGrid.value = s.grid;
+    u.uHang.value = s.hang;
+    u.uPoint1.value = s.point;
+    u.uScroll.value = s.scroll;
+    s.stops.forEach((p, i) => u.uStops.value[i].fromArray(p));
+    u.uLineTip.value = s.tip;
+    u.uLineWidth.value = s.width;
+    u.uRope.value.fromArray(s.rope);
+    u.uSlide.value = s.slide;
+    u.uDot.value.fromArray(s.dot);
   }
 
   layout(dt, origin) {
@@ -263,21 +291,18 @@ export class ParticleScene {
     const { intro, morph, calm } = this.state;
     const u = this.uniforms;
     const origin = this.canvas.getBoundingClientRect();
-    const fade = Math.max(this.state.fade, this.layoutPipeline(origin, u.uRes.value.y));
-    if (this.state.fade > 0.001) this.layoutStack(origin, u.uRes.value.y, dt);
-    if (fade <= 0.001) {
-      if (!this.cleared) this.renderer.clear();
-      this.cleared = true;
-      return;
-    }
-    this.cleared = false;
+    const H = u.uRes.value.y;
+    this.layoutJourney(origin, H);
+    // A finished scene is skipped once the next one has fully taken over.
+    if (u.uLine.value < 1) this.layoutStack(origin, H, dt);
+    else u.uStack.value = 0;
+    if (u.uGrid.value < 1) this.layoutPipeline(origin, H);
     this.time += Math.min(dt, 0.05);
     this.layout(dt, origin);
     u.uTime.value = this.time;
     u.uIntro.value = intro;
     u.uMorph.value = morph;
     u.uCalm.value = calm;
-    u.uFade.value = fade;
     this.renderer.render(this.scene, this.camera);
   }
 

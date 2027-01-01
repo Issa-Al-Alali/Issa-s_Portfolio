@@ -61,35 +61,10 @@ const certificationsData = [
   },
 ];
 
-const LazyImage = ({ src, alt, className }) => {
-  const [loaded, setLoaded] = useState(false);
+const CertImage = ({ src, alt }) => {
   const [error, setError] = useState(false);
-
-  return (
-    <div className={`lazy-image-container ${className}`}>
-      {!loaded && !error && (
-        <div className="image-skeleton">
-          <div className="skeleton-shimmer"></div>
-        </div>
-      )}
-      <img
-        src={src}
-        alt={alt}
-        loading="lazy"
-        onLoad={() => setLoaded(true)}
-        onError={() => setError(true)}
-        style={{
-          opacity: loaded ? 1 : 0,
-          transition: "opacity 0.25s ease",
-        }}
-      />
-      {error && (
-        <div className="image-error">
-          <span>Preview unavailable</span>
-        </div>
-      )}
-    </div>
-  );
+  if (error) return <div className="cert-error">Preview unavailable</div>;
+  return <img src={src} alt={alt} loading="lazy" onError={() => setError(true)} />;
 };
 
 const Certifications = () => {
@@ -100,61 +75,66 @@ const Certifications = () => {
   const hasMore = certificationsData.length > 6;
 
   return (
-    <section id="certifications" className="section certifications">
-      <div className="container">
-        <div className="section-header" data-aos="fade-up">
-          <span className="section-tag">06 / Credentials</span>
-          <h2 className="section-title">Certifications</h2>
-        </div>
+    <section id="certifications" className="certs">
+      {/* Desktop: pinned, scrolls sideways. Small screens: a swipeable row. */}
+      <div className="certs-gallery">
+        <div className="certs-stage">
+          <header className="certs-header container">
+            <span className="section-tag" data-quiet="0.95">06 / Credentials</span>
+            <h2 className="display" data-split data-quiet="0.8">
+              Certifications
+            </h2>
+          </header>
 
-        <div className="certs-grid">
-          {displayedCerts.map((cert, index) => (
-            <article
-              key={`${cert.title}-${index}`}
-              className="cert-card"
-              data-aos="fade-up"
-              data-aos-delay={45 * index}
-            >
-              <div className="cert-image">
-                <LazyImage
-                  src={cert.image}
-                  alt={cert.alt}
-                  className="cert-img"
-                />
-              </div>
-              <div className="cert-content">
-                <span className="cert-date">{cert.date}</span>
-                <h3>{cert.title}</h3>
-                {cert.link && (
-                  <a
-                    href={cert.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-cert"
+          <div className="certs-view">
+            <div className="certs-track">
+              {displayedCerts.map((cert) => (
+                <article key={cert.title} className="cert">
+                  <div className="cert-image">
+                    <CertImage src={cert.image} alt={cert.alt} />
+                  </div>
+                  <div className="cert-copy" data-quiet="0.95">
+                    <span className="cert-date">{cert.date}</span>
+                    <h3>{cert.title}</h3>
+                    {cert.link && (
+                      <a
+                        href={cert.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`View Credential: ${cert.title}`}
+                      >
+                        View Credential{" "}
+                        <i
+                          className="fas fa-arrow-up-right-from-square"
+                          aria-hidden="true"
+                        ></i>
+                      </a>
+                    )}
+                  </div>
+                </article>
+              ))}
+
+              {hasMore && (
+                <div className="certs-more">
+                  <button
+                    type="button"
+                    className="btn-secondary"
+                    aria-expanded={showAll}
+                    onClick={() => setShowAll((prev) => !prev)}
                   >
-                    View Credential
-                    <i className="fas fa-arrow-up-right-from-square"></i>
-                  </a>
-                )}
-              </div>
-            </article>
-          ))}
-        </div>
-
-        {hasMore && (
-          <div className="show-more-container">
-            <button
-              type="button"
-              className="btn-secondary"
-              onClick={() => setShowAll((prev) => !prev)}
-            >
-              {showAll
-                ? "Show Less"
-                : `Show ${certificationsData.length - 6} More`}
-              <i className={`fas fa-chevron-${showAll ? "up" : "down"}`}></i>
-            </button>
+                    {showAll
+                      ? "Show Less"
+                      : `Show ${certificationsData.length - 6} More`}
+                    <i
+                      className={`fas fa-chevron-${showAll ? "left" : "right"}`}
+                      aria-hidden="true"
+                    ></i>
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
-        )}
+        </div>
       </div>
     </section>
   );

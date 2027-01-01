@@ -4,6 +4,7 @@ import "lenis/dist/lenis.css";
 import "./Scene.css";
 import portrait from "../assets/Images/issa-portrait.webp";
 import { DUR, ScrollTrigger, gsap, isLite, prefersReducedMotion } from "../motion/system";
+import { Journey } from "../motion/journey";
 import { Pipeline } from "../motion/pipeline";
 import { Stack } from "../motion/stack";
 import { buildHeroStory, magnetize, playIntro } from "../motion/story";
@@ -19,7 +20,7 @@ const Scene = ({ theme }) => {
     const reduced = prefersReducedMotion();
     const cleanups = [];
     let cancelled = false;
-    const fallbackState = { intro: 1, morph: 0, calm: 0, fade: 1 };
+    const fallbackState = { intro: 1, morph: 0, calm: 0 };
 
     const startScene = async () => {
       try {
@@ -35,8 +36,11 @@ const Scene = ({ theme }) => {
           ? null
           : new Stack(document.querySelector("#skills"), { sticky: !isLite() });
         if (stack) cleanups.push(() => stack.dispose());
+        const journey = reduced ? null : new Journey({ pinned: !isLite() });
+        if (journey) cleanups.push(() => journey.dispose());
         await scene.init({
           stack,
+          journey,
           pipeline,
           src: portrait,
           photo: document.querySelector(".hero-photo"),
@@ -111,6 +115,17 @@ const Scene = ({ theme }) => {
         cleanups.push(buildHeroStory(state, Boolean(scene)));
       });
       cleanups.push(() => ctx.revert(), magnetize());
+      // Repositories and "Show more" change the page height after load.
+      let settle;
+      const observer = new ResizeObserver(() => {
+        clearTimeout(settle);
+        settle = setTimeout(() => ScrollTrigger.refresh(), 200);
+      });
+      observer.observe(document.querySelector("main"));
+      cleanups.push(() => {
+        clearTimeout(settle);
+        observer.disconnect();
+      });
       ScrollTrigger.refresh();
 
       if (scene) {

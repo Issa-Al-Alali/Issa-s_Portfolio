@@ -52,29 +52,29 @@ const Projects = () => {
   }, [githubUsername]);
 
   return (
-    <section id="projects" className="section projects">
-      <div className="container">
-        <div className="section-header" data-aos="fade-up">
-          <span className="section-tag">05 / Open Source</span>
-          <h2 className="section-title">Latest GitHub Repositories</h2>
-          <p className="section-subtitle">
-            Synced live from GitHub, sorted by most recently pushed activity.
-          </p>
-        </div>
+    <section id="projects" className="repos">
+      <header className="repos-header container">
+        <span className="section-tag" data-quiet="0.95">05 / Open Source</span>
+        <h2 className="display" data-split data-quiet="0.95">
+          Latest GitHub Repositories
+        </h2>
+        <p className="repos-intro" data-quiet="0.95">
+          Synced live from GitHub, sorted by most recently pushed activity.
+        </p>
+      </header>
 
+      <div className="container">
         {loading && (
-          <div className="projects-grid">
+          <div className="repos-grid" aria-hidden="true">
             {[0, 1, 2, 3, 4, 5].map((i) => (
-              <div key={i} className="project-card skeleton-card">
-                <div className="image-skeleton skeleton-fill"></div>
-              </div>
+              <div key={i} className="repo is-loading"></div>
             ))}
           </div>
         )}
 
         {!loading && error && (
-          <div className="projects-fallback">
-            <i className="fab fa-github"></i>
+          <div className="repos-fallback">
+            <i className="fab fa-github" aria-hidden="true"></i>
             <p>
               GitHub API rate limit reached or temporarily unavailable. Browse
               all repositories directly on GitHub.
@@ -83,93 +83,88 @@ const Projects = () => {
         )}
 
         {!loading && !error && (
-          <div className="projects-grid">
-            {projects.map((project, index) => {
-              const langColor = LANG_COLORS[project.language] || "#22d3ee";
-              return (
-                <article
-                  key={project.id}
-                  className="project-card"
-                  data-aos="fade-up"
-                  data-aos-delay={50 * index}
-                >
-                  <div className="project-content">
-                    <div className="project-header">
-                      <i className="fas fa-book-bookmark project-icon"></i>
-                      <h3>{project.name.replace(/[-_]/g, " ")}</h3>
-                    </div>
+          <div className="repos-grid">
+            {projects.map((project) => (
+              <article key={project.id} className="repo">
+                <h3>{project.name.replace(/[-_]/g, " ")}</h3>
+                <p className="repo-description">
+                  {project.description ||
+                    "Open-source engineering repository on GitHub."}
+                </p>
 
-                    <p>
-                      {project.description ||
-                        "Open-source engineering repository on GitHub."}
-                    </p>
+                {project.topics?.length > 0 && (
+                  <p className="repo-topics">
+                    {project.topics.slice(0, 4).map((tag) => (
+                      <span key={tag}>{tag}</span>
+                    ))}
+                  </p>
+                )}
 
-                    {project.topics?.length > 0 && (
-                      <div className="project-tags">
-                        {project.topics.slice(0, 4).map((tag) => (
-                          <span key={tag}>{tag}</span>
-                        ))}
-                      </div>
+                <div className="repo-footer">
+                  <div className="repo-stats">
+                    {project.language && (
+                      <span>
+                        <span
+                          className="lang-dot"
+                          style={{
+                            backgroundColor:
+                              LANG_COLORS[project.language] || "currentColor",
+                          }}
+                        ></span>
+                        {project.language}
+                      </span>
                     )}
+                    <span>
+                      <i className="far fa-star" aria-hidden="true"></i>{" "}
+                      {project.stargazers_count}
+                    </span>
+                    <span>{formatDate(project.pushed_at)}</span>
                   </div>
 
-                  <div className="project-footer">
-                    <div className="project-stats">
-                      {project.language && (
-                        <span className="repo-stat">
-                          <span
-                            className="lang-dot"
-                            style={{ backgroundColor: langColor }}
-                          ></span>
-                          {project.language}
-                        </span>
-                      )}
-                      <span className="repo-stat">
-                        <i className="far fa-star"></i>
-                        {project.stargazers_count}
-                      </span>
-                      <span className="repo-stat">
-                        {formatDate(project.pushed_at)}
-                      </span>
-                    </div>
-
-                    <div className="project-links">
+                  <div className="repo-links">
+                    {project.homepage && (
                       <a
-                        href={project.html_url}
+                        href={project.homepage}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="repo-link"
+                        className="repo-live"
+                        aria-label={`Live: ${project.name}`}
                       >
-                        Source <i className="fas fa-arrow-up-right-from-square"></i>
+                        Live{" "}
+                        <i className="fas fa-external-link-alt" aria-hidden="true"></i>
                       </a>
-                      {project.homepage && (
-                        <a
-                          href={project.homepage}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="repo-link live"
-                        >
-                          Live <i className="fas fa-external-link-alt"></i>
-                        </a>
-                      )}
-                    </div>
+                    )}
+                    <a
+                      href={project.html_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="repo-source"
+                      aria-label={`Source: ${project.name}`}
+                    >
+                      Source{" "}
+                      <i
+                        className="fas fa-arrow-up-right-from-square"
+                        aria-hidden="true"
+                      ></i>
+                    </a>
                   </div>
-                </article>
-              );
-            })}
+                </div>
+              </article>
+            ))}
           </div>
         )}
 
-        <div className="more-projects-container">
+        <div className="repos-more">
           <a
             href="https://github.com/Issa-Al-Alali"
             target="_blank"
             rel="noopener noreferrer"
             className="btn-secondary"
+            data-magnetic
           >
-            <i className="fab fa-github"></i>
+            <i className="fab fa-github" aria-hidden="true"></i>
             Explore All Repositories on GitHub
-            <i className="fas fa-arrow-right"></i>
+            <i className="fas fa-arrow-right" aria-hidden="true"></i>
           </a>
         </div>
       </div>

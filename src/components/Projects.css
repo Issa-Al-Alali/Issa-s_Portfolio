@@ -1,186 +1,166 @@
-/* ===== Projects — GitHub Repository Cards ===== */
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-.project-card {
-  background: var(--color-background-card);
-  border: 1px solid var(--color-border-default);
-  border-radius: var(--radius-xl);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  overflow: hidden;
-  transition:
-    border-color var(--transition-fast),
-    transform var(--transition-fast);
-}
-
-.project-card:hover {
-  border-color: rgba(var(--primary-rgb), 0.38);
-  transform: translateY(-2px);
-}
-
-.skeleton-card {
-  min-height: 196px;
+.repos {
   position: relative;
+  z-index: 1;
+  padding: 20vh 0 16vh;
 }
 
-.skeleton-fill {
-  position: absolute;
-  inset: 0;
+.repos-header .display {
+  max-width: 8.5em;
+  margin-top: 1.4rem;
 }
 
-.projects-fallback {
-  padding: 2.5rem 1.5rem;
-  text-align: center;
-  border-radius: var(--radius-xl);
-  border: 1px dashed var(--color-border-strong);
-  background: var(--color-background-card);
-  color: var(--color-text-secondary);
+.repos-intro {
+  max-width: 32em;
+  margin-top: clamp(1.6rem, 4vh, 3rem);
+  font-size: clamp(1.1rem, 1.5vw, 1.5rem);
+}
+
+.repos-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(1rem, 2.3vw, 2.6rem);
+  margin-top: 10vh;
+}
+
+/* Wide and narrow plates alternate, so the particle grid shows through. */
+.repo {
+  --plate: var(--color-background-card);
+  grid-column: span 5;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 0.75rem;
+  min-height: clamp(260px, 40vh, 400px);
+  padding: clamp(1.4rem, 2.2vw, 2.4rem);
+  background: linear-gradient(var(--accent) 0 0) 0 100% / 100% 0 no-repeat
+    var(--plate);
+  transition: background-size var(--transition-slow);
 }
 
-.projects-fallback i {
-  font-size: 2rem;
-  color: var(--color-text-muted);
+.repo:nth-child(4n + 1),
+.repo:nth-child(4n) {
+  grid-column: span 7;
 }
 
-.project-content {
-  padding: 1.35rem 1.35rem 1rem;
-  flex: 1;
+.repo h3 {
+  font-size: clamp(1.6rem, 2.9vw, 3.2rem);
+  font-weight: 900;
+  font-stretch: 112%;
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+  overflow-wrap: anywhere;
+}
+
+.repo-description {
+  max-width: 36em;
+  margin-top: 1rem;
+}
+
+.repo-topics {
   display: flex;
-  flex-direction: column;
-}
-
-.project-header {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  margin-bottom: 0.6rem;
-}
-
-.project-icon {
-  font-size: 0.9rem;
-  color: var(--primary);
-  flex-shrink: 0;
-}
-
-.project-content h3 {
-  font-family: var(--font-mono);
-  font-size: 0.92rem;
+  flex-wrap: wrap;
+  gap: 0.1rem 1rem;
+  margin-top: 0.8rem;
   font-weight: 600;
-  color: var(--color-heading);
-  text-transform: capitalize;
-  line-height: 1.35;
+  color: var(--accent-text);
 }
 
-.project-content p {
-  font-size: 0.85rem;
-  line-height: 1.6;
-  color: var(--color-text-secondary);
-  margin-bottom: 0.85rem;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.project-tags {
+.repo-footer {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
-  margin-top: auto;
-}
-
-.project-tags span {
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  color: var(--color-text-muted);
-  background: var(--color-background-elevated);
-  border: 1px solid var(--color-border-default);
-  padding: 0.16rem 0.45rem;
-  border-radius: var(--radius-sm);
-}
-
-.project-footer {
-  padding: 0.85rem 1.35rem;
-  border-top: 1px solid var(--color-border-default);
-  background: var(--color-background-elevated);
-  display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
-  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.8rem 1.5rem;
+  margin-top: auto;
+  padding-top: 1.6rem;
 }
 
-.project-stats {
+.repo-stats,
+.repo-links {
   display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  color: var(--color-text-muted);
+  flex-wrap: wrap;
+  gap: 0.3rem 1.3rem;
 }
 
-.repo-stat {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
+.repo-stats {
+  font-size: 0.95rem;
+  color: var(--color-text-secondary);
 }
 
 .lang-dot {
-  width: 7px;
-  height: 7px;
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 0.45rem;
   border-radius: 50%;
-  flex-shrink: 0;
 }
 
-.project-links {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
+.repo-links a {
+  padding: 0.3rem 0;
+  font-weight: 700;
+  color: var(--color-heading);
 }
 
-.repo-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 600;
-  color: var(--color-text-default);
-  transition: color var(--transition-fast);
+.repo-links i {
+  margin-left: 0.35rem;
+  font-size: 0.8em;
 }
 
-.repo-link:hover,
-.repo-link.live {
-  color: var(--primary);
-}
+/* The plate floods with the accent; every text colour follows. */
+@media (hover: hover) {
+  .repo:not(.is-loading):hover {
+    background-size: 100% 100%;
+  }
 
-.repo-link i {
-  font-size: 0.62rem;
-}
-
-.more-projects-container {
-  margin-top: 2rem;
-  display: flex;
-  justify-content: center;
-}
-
-@media (max-width: 1024px) {
-  .projects-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .repo:not(.is-loading):hover :is(h3, p, span, a, i) {
+    color: var(--on-accent);
   }
 }
 
-@media (max-width: 640px) {
-  .projects-grid {
-    grid-template-columns: 1fr;
+.repo :is(h3, p, span, a) {
+  transition: color var(--transition-normal);
+}
+
+.repo.is-loading {
+  animation: repo-wait 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes repo-wait {
+  to {
+    opacity: 0.45;
+  }
+}
+
+.repos-fallback {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  max-width: 46rem;
+  margin-top: 10vh;
+  padding: 2.4rem;
+  background: var(--color-background-card);
+  font-size: 1.15rem;
+  color: var(--color-heading);
+}
+
+.repos-fallback i {
+  font-size: 2.4rem;
+}
+
+.repos-more {
+  margin-top: clamp(2rem, 6vh, 4rem);
+}
+
+@media (max-width: 899px) {
+  .repos {
+    padding: 13vh 0 11vh;
+  }
+
+  .repos-grid {
+    gap: 1.6rem;
+    margin-top: 7vh;
+  }
+
+  .repo:nth-child(n) {
+    grid-column: 1 / -1;
+    min-height: 220px;
   }
 }

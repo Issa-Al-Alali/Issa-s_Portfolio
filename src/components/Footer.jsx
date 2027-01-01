@@ -1,7 +1,12 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import "./Footer.css";
 
 const Footer = () => {
+  // The page is prerendered, so the year is set after load: it then stays
+  // right even if the site isn't rebuilt when a new year starts.
+  const [year, setYear] = useState(2027);
+  useEffect(() => setYear(new Date().getFullYear()), []);
+
   return (
     <footer className="footer">
       <div className="container">
@@ -37,7 +42,7 @@ const Footer = () => {
         </div>
 
         <div className="footer-bottom">
-          <p>&copy; 2026 Issa Al-Alali. All rights reserved.</p>
+          <p>&copy; {year} Issa Al-Alali. All rights reserved.</p>
           <a href="#home" className="back-to-top">
             Back to top <i className="fas fa-arrow-up"></i>
           </a>

@@ -79,61 +79,48 @@ const experienceData = [
 
 const Experience = () => {
   return (
-    <section id="experience" className="section experience">
-      <div className="container">
-        <div className="section-header" data-aos="fade-up">
-          <span className="section-tag">03 / Experience</span>
-          <h2 className="section-title">Work History</h2>
-        </div>
+    <section id="experience" className="career">
+      <header className="career-header container">
+        <span className="section-tag" data-quiet="0.95">03 / Experience</span>
+        <h2 className="display" data-split data-quiet="0.8">
+          Work History
+        </h2>
+      </header>
 
-        <div className="timeline">
-          {experienceData.map((job, index) => (
-            <div
-              key={`${job.company}-${job.date}`}
-              className={`timeline-item ${job.current ? "is-current" : ""}`}
-              data-aos="fade-up"
-              data-aos-delay={50 * index}
-            >
-              <div className="timeline-dot" aria-hidden="true"></div>
-              <div className="timeline-content">
-                <div className="timeline-top">
-                  <div className="timeline-brand">
-                    <div className="timeline-image">
-                      <img
-                        src={job.image}
-                        alt={job.alt}
-                        className={job.imgClass || ""}
-                      />
-                    </div>
-                    <div>
-                      <h3>{job.title}</h3>
-                      <div className="timeline-meta">
-                        <span className="timeline-company">{job.company}</span>
-                        <span className="job-type">{job.type}</span>
-                      </div>
-                    </div>
-                  </div>
-                  <span
-                    className={`timeline-date ${job.current ? "current" : ""}`}
-                  >
-                    {job.current && <span className="live-indicator"></span>}
-                    {job.date}
-                  </span>
-                </div>
-
-                <ul className="timeline-points">
-                  {job.points.map((point, i) => (
-                    <li
-                      key={i}
-                      dangerouslySetInnerHTML={{ __html: point }}
-                    ></li>
-                  ))}
-                </ul>
-              </div>
+      <ol className="career-body container">
+        {experienceData.map((job) => (
+          <li
+            key={`${job.company}-${job.date}`}
+            className={`job ${job.current ? "is-current" : ""}`}
+          >
+            <div className="job-when" data-quiet="0.95">
+              <p className="job-date">{job.date}</p>
+              <p className="job-type">{job.type}</p>
             </div>
-          ))}
-        </div>
-      </div>
+
+            {/* The thread is drawn through these points. */}
+            <div className="job-node" aria-hidden="true"></div>
+
+            <div className="job-copy" data-quiet="0.95">
+              <div className="job-logo">
+                <img
+                  src={job.image}
+                  alt={job.alt}
+                  className={job.imgClass || ""}
+                  loading="lazy"
+                />
+              </div>
+              <h3>{job.title}</h3>
+              <p className="job-company">{job.company}</p>
+              <ul className="job-points">
+                {job.points.map((point) => (
+                  <li key={point} dangerouslySetInnerHTML={{ __html: point }}></li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 };

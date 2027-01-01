@@ -1,4 +1,4 @@
-export const MAX_QUIET = 6;
+export const MAX_QUIET = 9;
 
 /* Every particle carries all of its states. The vertex shader works in CSS
    pixels and blends between states, so scroll only ever changes uniforms. */
@@ -25,6 +25,15 @@ uniform float uBeads[4]; // skills per cluster
 uniform vec3 uLoop;      // active cluster: centre x, y, scale
 uniform vec2 uRule;      // where the thread leaves the loop and runs flat
 uniform vec2 uHot;       // hovered skill id, amount
+uniform float uLine;     // career line
+uniform vec2 uStops[7];  // the path it follows, top to bottom
+uniform float uLineTip, uLineWidth, uScroll;
+uniform float uGrid;     // repository grid
+uniform float uHang;     // certificate thread
+uniform vec4 uRope;      // y, x of first certificate, spacing, sag
+uniform float uSlide;
+uniform float uPoint1;   // closing point
+uniform vec3 uDot;       // x, y, radius
 uniform float uForm;     // 0 = streams, 1 = pipeline form
 uniform float uStep;     // aFrom -> aTo
 uniform vec3 uFormBox;   // centre x, y, half size
@@ -126,7 +135,7 @@ void main() {
   float alpha = mix(aHome, mix(aS, 1., tie), t);
 
   // --- 3. skill clusters -----------------------------------------------------
-  float formAccent = 0.;
+  float accent = max(tie, amb * step(.955, aSeed.y));
   if (uStack > 0. && uForm <= 0.) {
     float id = aFrom.w;
     float c = floor(id / 16.);
@@ -188,11 +197,46 @@ void main() {
     p = mix(p, cp, ft) + sin(ft * PI) * flow(p * .7, uTime + 4.) * 110. * (1. - tie);
     r = mix(r, cr, ft);
     alpha = mix(alpha, ca, ft);
-    formAccent = hot * (1. - tie) * ft;
+    accent = mix(accent, max(tie, hot), ft);
+  }
+
+  // --- career line: scattered data is drawn into a single thread -------------
+  if (uLine > 0. && uForm < 1.) {
+    float span = uRes.y + 120.;
+    float y = mod(aSeed.y * span - uScroll + uTime * (14. + aSeed.w * 34.), span) - 60.;
+    float ball = tie * step(aSeed.w, .2);
+    y = mix(y, uLineTip, ball);
+    float x = y < uStops[0].y ? uStops[0].x : uStops[6].x;
+    for (int i = 0; i < 6; i++) {
+      if (y >= uStops[i].y && y < uStops[i + 1].y)
+        x = mix(uStops[i].x, uStops[i + 1].x, smoothstep(uStops[i].y, uStops[i + 1].y, y));
+    }
+    float loose = max(smoothstep(0., uRes.y * .4, y - uLineTip), smoothstep(0., uRes.y * .3, uStops[0].y - y));
+    float strand = floor(aSeed.x * 5.);
+    float off = sin(y * .0105 + strand * 1.9 + uTime * .45) * uLineWidth + (aSeed.z - .5) * uLineWidth * .3;
+    vec2 lp = vec2(x + off, y);
+    vec2 wide = vec2((aSeed.x * 1.1 - .05) * uRes.x, y) + flow(vec2(aSeed.x * 900., y), uTime) * 50.;
+    lp = mix(lp, wide, loose * loose);
+    float lr = .5 + aSeed.w * .7;
+    float la = mix(.8, .38, loose);
+    float drawn = step(y, uLineTip + .5) * step(uStops[0].y, y);
+    vec2 tl = vec2(x + (aSeed.z - .5) * 4., y);
+    float ang = aSeed.x * 2. * PI;
+    tl += ball * vec2(cos(ang), sin(ang)) * sqrt(aSeed.z) * 9.;
+    lp = mix(lp, tl, tie);
+    lr = mix(lr, 1.5, tie);
+    la = mix(la, drawn, tie);
+
+    float ft = ease((uLine - aSeed.z * .35) / .65);
+    p = mix(p, lp, ft) + sin(ft * PI) * flow(p * .7, uTime + 2.) * 80. * (1. - tie);
+    r = mix(r, lr, ft);
+    alpha = mix(alpha, la, ft);
+    accent = mix(accent, tie, ft);
   }
 
   // --- 4. pipeline -----------------------------------------------------------
-  if (uForm > 0.) {
+  if (uForm > 0. && uGrid < 1.) {
+    float formAccent = 0.;
     float s = ease((uStep - aSeed.w * .38) / .62);
     vec3 q = mix(aFrom.xyz, aTo.xyz, s);
     float swirl = sin(s * PI);
@@ -240,7 +284,73 @@ void main() {
     p = mix(p, fp, ft) + sin(ft * PI) * flow(p * .7, uTime + 9.) * 90. * (1. - tie);
     r = mix(r, fr, ft);
     alpha = mix(alpha, fa, ft);
-    formAccent *= ft;
+    accent = mix(accent, max(tie, formAccent), ft);
+  }
+
+  // --- 5. repository grid: every particle has a cell ---------------------------
+  if (uGrid > 0. && uHang < 1.) {
+    float cols = uRes.x < 700. ? 14. : 44.;
+    float pitch = uRes.x / cols;
+    float rows = ceil(uRes.y / pitch) + 2.;
+    vec2 cell = floor(aSeed.xy * vec2(cols, rows));
+    float pickd = floor(aSeed.x * 64.);
+    cell = mix(cell, floor(fract(sin(vec2(pickd * 12.99, pickd * 78.23)) * 43758.5) * vec2(cols, rows)), tie);
+    float level = fract(sin(dot(cell, vec2(127.1, 311.7))) * 43758.5);
+    vec2 sub = floor(fract(aSeed.zw * 7.31) * 5.) / 4. - .5;
+    vec2 gp = (cell + .5 + sub * .5) * pitch;
+    gp.y = mod(gp.y - uScroll, rows * pitch) - pitch;
+    float gr = pitch * .052;
+    float ga = mix(.1 + .55 * level * level * level, 1., tie);
+    float touch = uPoint.z * (1. - smoothstep(20., 190., length(gp - uPoint.xy)));
+    ga = mix(ga, 1., touch * .7);
+    gr *= 1. + touch * .25;
+
+    float ft = ease((uGrid - aSeed.w * .4) / .6);
+    p = mix(p, gp, ft) + sin(ft * PI) * flow(p * .7, uTime + 6.) * 70.;
+    r = mix(r, gr, ft);
+    alpha = mix(alpha, ga, ft);
+    accent = mix(accent, tie, ft);
+  }
+
+  // --- 6. certificates hang from the thread -------------------------------------
+  if (uHang > 0. && uPoint1 < 1.) {
+    float hx = mix(-20., uRes.x + 20., clamp(u, 0., 1.));
+    float f = fract((hx - uRope.y) / uRope.z);
+    vec2 hp = vec2(hx, uRope.x + uRope.w * 4. * f * (1. - f) + (aSeed.y - .5) * 4.);
+    float row = floor(aSeed.x * 13.);
+    float far = .25 + fract(sin(row * 12.9898) * 43758.5453) * .6;
+    vec2 bp = vec2(
+      fract(aSeed.y + (uTime * 9. - uSlide * far) / uRes.x) * (uRes.x + 40.) - 20.,
+      uRes.y * (row + .5) / 13. + (aSeed.w - .5) * 7.
+    );
+    float beat = pow(.5 + .5 * sin(hx * .006 - uTime * 2.), 12.);
+    hp = mix(bp, hp, tie);
+    float hr = mix(.45 + far * .7, 1.5 + beat * 1.3, tie);
+    float ha = mix(step(aSeed.z, .42) * .5, 1., tie);
+
+    float ft = ease((uHang - aSeed.w * .4) / .6);
+    p = mix(p, hp, ft) + sin(ft * PI) * flow(p * .7, uTime + 8.) * 60. * (1. - tie);
+    r = mix(r, hr, ft);
+    alpha = mix(alpha, ha, ft);
+    accent = mix(accent, tie, ft);
+  }
+
+  // --- 7. everything becomes one point --------------------------------------------
+  if (uPoint1 > 0.) {
+    float breath = 1. + sin(uTime * 1.1) * .035;
+    float halo = step(.972, aSeed.w);
+    float a = aSeed.y * 2. * PI + uTime * mix(.12, .35 - aSeed.z * .2, halo);
+    float rad = uDot.z * breath * mix(sqrt(aSeed.x), 1.5 + aSeed.x * 3.2, halo);
+    vec2 dp = uDot.xy + vec2(cos(a), sin(a)) * rad;
+    float ft = ease((uPoint1 - aSeed.z * .45) / .55);
+    // spiral inwards
+    vec2 rel = p - uDot.xy;
+    float spin = (1. - ft) * ft * 2.6;
+    rel = vec2(rel.x * cos(spin) - rel.y * sin(spin), rel.x * sin(spin) + rel.y * cos(spin));
+    p = mix(uDot.xy + rel, dp, ft);
+    r = mix(r, mix(1.15 + aSeed.x * .5, .8, halo), ft);
+    alpha = mix(alpha, mix(1., .7, halo), ft);
+    accent = mix(accent, 1., ft);
   }
 
   // --- keep text areas calm ----------------------------------------------
@@ -250,11 +360,12 @@ void main() {
     vec2 d = max(q.xy - p, p - q.zw);
     hush = max(hush, uQuietAmt[i] * (1. - smoothstep(-6., 44., max(d.x, d.y))));
   }
+  hush *= 1. - uPoint1;
   r *= 1. - hush * (1. - tie);
   // the thread passes behind copy, not through it
   alpha *= 1. - tie * .84 * smoothstep(.62, .84, hush);
 
-  vAccent = max(max(tie, amb * step(.955, aSeed.y) * (1. - max(uForm, uStack))), formAccent);
+  vAccent = accent;
   vAlpha = alpha * uFade;
   float size = r * 2. * uDpr;
   // sub-pixel dots fade instead of flickering

@@ -71,7 +71,7 @@ const FeaturedProjects = () => {
   return (
     <section id="featured" className="arch">
       <header className="arch-header container">
-        <span className="section-tag">04 / Architecture</span>
+        <span className="section-tag" data-quiet="0.95">04 / Architecture</span>
         <h2 className="display" data-split data-quiet="0.8">
           Featured Data &amp; AI Pipelines
         </h2>

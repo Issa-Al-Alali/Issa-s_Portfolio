@@ -21,7 +21,7 @@ export class Pipeline {
       lit: -1,
     }));
     this.view = {
-      weight: 0, fade: 0, from: 0, to: 0, step: 0,
+      weight: 0, from: 0, to: 0, step: 0,
       cx: 0, cy: 0, scale: 1, rail: [0, 0, 0, 0], tip: 0,
     };
   }
@@ -49,11 +49,8 @@ export class Pipeline {
     const v = this.view;
     const spans = this.projects.map((p) => this.span(p, H));
     const first = spans[0][0];
-    const end = spans[spans.length - 1][1];
     const enter = clamp01(1 - first / (H * 0.85));
-    const leave = clamp01(1 + end / (H * 0.6));
-    v.fade = Math.min(smooth(0, 0.3, enter), smooth(0, 0.8, leave));
-    v.weight = Math.min(enter, smooth(0, 1, leave));
+    v.weight = enter;
 
     // Which project are we in, and how far along?
     let index = 0;
@@ -68,7 +65,7 @@ export class Pipeline {
       const node = i < index ? LAST : i > index ? -1 : enter < 1 ? -1 : Math.floor(along + 0.03);
       this.light(this.projects[i], node);
     });
-    if (v.fade <= 0) return v;
+    if (v.weight <= 0) return v;
 
     let other = index;
     let travel = 0;

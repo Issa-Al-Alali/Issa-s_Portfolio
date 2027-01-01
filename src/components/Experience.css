@@ -1,221 +1,176 @@
-/* ===== Experience — Crisp Engineering Timeline ===== */
-.timeline {
+.career {
   position: relative;
-  padding-left: 2rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1.2rem;
+  z-index: 1;
+  padding: 16vh 0 10vh;
 }
 
-.timeline::before {
-  content: "";
-  position: absolute;
-  top: 0.75rem;
-  bottom: 0.75rem;
-  left: 6px;
-  width: 1px;
-  background: var(--color-border-strong);
+.career-header .display {
+  margin-top: 1.4rem;
 }
 
-.timeline-item {
+.career-body {
   position: relative;
+  margin-top: 14vh;
+  list-style: none;
 }
 
-.timeline-dot {
-  position: absolute;
-  left: -2rem;
-  top: 1.55rem;
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-  background: var(--color-background-default);
-  border: 2px solid var(--color-border-strong);
-  transition:
-    border-color var(--transition-fast),
-    background-color var(--transition-fast);
+.job {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 2.4fr) minmax(0, 6fr);
+  padding-bottom: clamp(7rem, 20vh, 13rem);
 }
 
-.timeline-item.is-current .timeline-dot {
-  border-color: var(--accent-emerald);
-  background: var(--accent-emerald);
-  box-shadow: 0 0 0 4px rgba(var(--accent-emerald-rgb), 0.16);
+.job-when {
+  justify-self: start;
 }
 
-.timeline-item:hover .timeline-dot {
-  border-color: var(--primary);
-}
-
-.timeline-content {
-  background: var(--color-background-card);
-  border: 1px solid var(--color-border-default);
-  border-radius: var(--radius-xl);
-  padding: 1.45rem 1.6rem;
-  transition:
-    border-color var(--transition-fast),
-    transform var(--transition-fast);
-}
-
-.timeline-item.is-current .timeline-content {
-  border-color: rgba(var(--accent-emerald-rgb), 0.28);
-}
-
-.timeline-content:hover {
-  border-color: rgba(var(--primary-rgb), 0.35);
-  transform: translateX(2px);
-}
-
-.timeline-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-  margin-bottom: 1rem;
-}
-
-.timeline-brand {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-}
-
-.timeline-image {
-  flex-shrink: 0;
-  width: 48px;
-  height: 48px;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  background: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--color-border-strong);
-}
-
-.timeline-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  padding: 5px;
-}
-
-.timeline-image img.logo-zoom {
-  padding: 0;
-  transform: scale(1.8);
-}
-
-.timeline-brand h3 {
-  font-size: 1.08rem;
-  font-weight: 700;
+.job-date {
+  max-width: 7em;
+  font-size: clamp(1.7rem, 3.5vw, 4rem);
+  font-weight: 900;
+  font-stretch: 112%;
+  line-height: 0.98;
+  letter-spacing: -0.05em;
   color: var(--color-heading);
-  margin-bottom: 0.2rem;
 }
 
-.timeline-meta {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.timeline-company {
-  font-size: 0.86rem;
-  font-weight: 500;
-  color: var(--color-text-secondary);
+.is-current .job-date {
+  color: var(--accent-text);
 }
 
 .job-type {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
+  margin-top: 0.9rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  padding: 0.14rem 0.45rem;
-  border-radius: var(--radius-sm);
-  color: var(--primary);
-  background: rgba(var(--primary-rgb), 0.08);
-  border: 1px solid rgba(var(--primary-rgb), 0.16);
-}
-
-.timeline-date {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 500;
-  color: var(--color-text-muted);
-  padding: 0.26rem 0.6rem;
-  border-radius: var(--radius-sm);
-  background: var(--color-background-elevated);
-  border: 1px solid var(--color-border-default);
-  white-space: nowrap;
-}
-
-.timeline-date.current {
-  color: var(--accent-emerald);
-  border-color: rgba(var(--accent-emerald-rgb), 0.3);
-  background: rgba(var(--accent-emerald-rgb), 0.08);
-}
-
-.live-indicator {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent-emerald);
-}
-
-.timeline-points {
-  display: flex;
-  flex-direction: column;
-  gap: 0.48rem;
-  padding-top: 0.85rem;
-  border-top: 1px dashed var(--color-border-default);
-}
-
-.timeline-points li {
-  position: relative;
-  padding-left: 1.1rem;
-  font-size: 0.89rem;
-  line-height: 1.62;
   color: var(--color-text-secondary);
 }
 
-.timeline-points li::before {
-  content: "›";
+.job-node {
+  justify-self: center;
+  width: 17px;
+  height: 17px;
+  margin-top: 1.1rem;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--accent);
+  translate: -3.2vw 0;
+  transition:
+    background-color var(--transition-normal),
+    border-color var(--transition-normal),
+    transform var(--transition-slow);
+}
+
+.job:nth-child(even) .job-node {
+  translate: 3.2vw 0;
+}
+
+.motion .job:not(.lit) .job-node {
+  border-color: var(--color-text-muted);
+  background: var(--color-background-default);
+  transform: scale(0.75);
+}
+
+/* Without particles a plain rule connects the jobs. */
+html:not(.motion) .job:nth-child(n) .job-node {
+  position: relative;
+  translate: none;
+}
+
+html:not(.motion) .job:not(:last-child) .job-node::after {
+  content: "";
   position: absolute;
-  left: 0;
-  top: 0;
-  color: var(--primary);
-  font-family: var(--font-mono);
-  font-weight: 700;
+  top: 100%;
+  left: calc(50% - 1px);
+  width: 2px;
+  height: 60vh;
+  background: linear-gradient(var(--accent), transparent);
 }
 
-.timeline-points li strong {
-  color: var(--color-heading);
+.job-logo {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  margin-bottom: 1.3rem;
+  background: #fff;
+}
+
+.job-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.job-logo .logo-zoom {
+  transform: scale(1.5);
+}
+
+.job-copy h3 {
+  font-size: clamp(1.7rem, 3.1vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.job-company {
+  margin-top: 0.7rem;
+  font-size: 1.1rem;
   font-weight: 600;
+  color: var(--color-heading);
 }
 
-@media (max-width: 640px) {
-  .timeline {
-    padding-left: 1.5rem;
+.job-points {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 41em;
+  margin-top: 1.5rem;
+  line-height: 1.55;
+}
+
+.job-points strong {
+  color: var(--color-heading);
+}
+
+@media (max-width: 899px) {
+  .career {
+    padding: 11vh 0 6vh;
   }
 
-  .timeline::before {
-    left: 5px;
+  .career-body {
+    margin-top: 8vh;
   }
 
-  .timeline-dot {
-    left: -1.5rem;
-    width: 11px;
-    height: 11px;
+  .job {
+    grid-template-columns: 34px minmax(0, 1fr);
+    padding-bottom: 5.5rem;
   }
 
-  .timeline-content {
-    padding: 1.15rem 1.2rem;
+  .job-node {
+    grid-area: 1 / 1;
+    justify-self: start;
+    margin-top: 0.35rem;
+    translate: -2px 0;
   }
 
-  .timeline-brand {
-    align-items: flex-start;
+  .job:nth-child(even) .job-node {
+    translate: 3px 0;
+  }
+
+  .job-when {
+    grid-area: 1 / 2;
+  }
+
+  .job-date {
+    max-width: none;
+  }
+
+  .job-type {
+    margin-top: 0.4rem;
+  }
+
+  .job-copy {
+    grid-area: 2 / 2;
+    margin-top: 1.5rem;
   }
 }
