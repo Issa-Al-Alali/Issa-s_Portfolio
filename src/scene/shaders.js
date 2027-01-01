@@ -19,6 +19,12 @@ uniform float uDpr, uTime, uIntro, uMorph, uCalm, uFade, uDark;
 uniform vec3 uMouse;     // x, y, strength
 uniform vec2 uTilt;
 uniform vec2 uThread;    // y, amplitude
+uniform float uStack;    // 0 = streams, 1 = skill clusters (aFrom holds the shape)
+uniform vec4 uCluster[4]; // centre x, y, scale, alpha
+uniform float uBeads[4]; // skills per cluster
+uniform vec3 uLoop;      // active cluster: centre x, y, scale
+uniform vec2 uRule;      // where the thread leaves the loop and runs flat
+uniform vec2 uHot;       // hovered skill id, amount
 uniform float uForm;     // 0 = streams, 1 = pipeline form
 uniform float uStep;     // aFrom -> aTo
 uniform vec3 uFormBox;   // centre x, y, half size
@@ -119,8 +125,73 @@ void main() {
   float r = mix(r0, mix(rS, rT, tie), t);
   float alpha = mix(aHome, mix(aS, 1., tie), t);
 
-  // --- 3. pipeline -----------------------------------------------------------
+  // --- 3. skill clusters -----------------------------------------------------
   float formAccent = 0.;
+  if (uStack > 0. && uForm <= 0.) {
+    float id = aFrom.w;
+    float c = floor(id / 16.);
+    float n = id - c * 16.;
+    float bead = step(.5, n);
+    vec4 cl = uCluster[int(c + .5)];
+    float hot = uHot.y * (1. - step(.5, abs(id - uHot.x)));
+    vec2 orbit = vec2(1.16, .36);
+
+    // core: a solid turning object, lit from the front
+    float turn = uTime * .22 + c * 1.3 + uTilt.x * .4;
+    float cs = cos(turn), sn = sin(turn);
+    vec3 q = aFrom.xyz + (aSeed.xyz - .5) * .008;
+    q = vec3(q.x * cs + q.z * sn, q.y, q.z * cs - q.x * sn);
+    float lean = .42 + uTilt.y * .15;
+    q = vec3(q.x, q.y * cos(lean) - q.z * sin(lean), q.z * cos(lean) + q.y * sin(lean));
+    float persp = 1. / (1. + q.z * .28);
+    vec2 cp = cl.xy + q.xy * cl.z * persp;
+    float unit = clamp(cl.z / 250., .5, 1.25);
+    float cr = unit * (.95 + aSeed.w * .6) * persp;
+    float ca = cl.w * mix(.2, 1., smoothstep(.35, -.3, q.z));
+
+    // beads: one per skill, strung on the orbit the red thread follows
+    float turnB = n / uBeads[int(c + .5)] * 2. * PI + uTime * .1;
+    float front = sin(turnB) * .5 + .5;
+    float grow = mix(.62, 1.2, front) * (1. + hot * 1.1);
+    vec2 bp = cl.xy + (vec2(cos(turnB), sin(turnB)) * orbit + aFrom.xy * grow) * cl.z;
+    cp = mix(cp, bp, bead);
+    cr = mix(cr, unit * (.75 + aSeed.w * .6) * mix(.75, 1.1, front), bead);
+    ca = mix(ca, cl.w * mix(mix(.34, 1., front), 1., hot), bead);
+
+    // thread: in from the left, once around the cluster, out along the rule
+    float v1 = clamp(u, 0., 1.);
+    vec2 loopR = orbit * uLoop.z;
+    float side = step(uLoop.x, uRule.x); // rule beside the cluster, or below it
+    float base = uLoop.y + loopR.y;
+    vec2 tp;
+    float ta = 1.;
+    if (v1 < .2) {
+      tp = vec2(mix(-20., uLoop.x, v1 / .2), base);
+      ta = side;
+    }
+    else if (v1 < .62) {
+      float th = PI * .5 - (v1 - .2) / .42 * 2. * PI;
+      tp = uLoop.xy + vec2(cos(th), sin(th)) * loopR;
+      ta = mix(.28, 1., smoothstep(-.5, .35, sin(th)));
+    } else {
+      float k = (v1 - .62) / .38;
+      tp.x = mix(mix(-20., uLoop.x, side), uRes.x + 20., k);
+      tp.y = mix(base, uRule.y, side < .5 ? 1. : smoothstep(uLoop.x + loopR.x * .35, max(uRule.x, uLoop.x + loopR.x * .36), tp.x));
+    }
+    tp.y += (aSeed.y - .5) * 4.;
+    float beat = pow(.5 + .5 * sin(v1 * 24. - uTime * 2.4), 10.);
+    cp = mix(cp, tp, tie);
+    cr = mix(cr, 1.3 + beat * 1.4, tie);
+    ca = mix(ca, ta, tie);
+
+    float ft = ease((uStack - aSeed.z * .4) / .6);
+    p = mix(p, cp, ft) + sin(ft * PI) * flow(p * .7, uTime + 4.) * 110. * (1. - tie);
+    r = mix(r, cr, ft);
+    alpha = mix(alpha, ca, ft);
+    formAccent = hot * (1. - tie) * ft;
+  }
+
+  // --- 4. pipeline -----------------------------------------------------------
   if (uForm > 0.) {
     float s = ease((uStep - aSeed.w * .38) / .62);
     vec3 q = mix(aFrom.xyz, aTo.xyz, s);
@@ -183,7 +254,7 @@ void main() {
   // the thread passes behind copy, not through it
   alpha *= 1. - tie * .84 * smoothstep(.62, .84, hush);
 
-  vAccent = max(max(tie, amb * step(.955, aSeed.y) * (1. - uForm)), formAccent);
+  vAccent = max(max(tie, amb * step(.955, aSeed.y) * (1. - max(uForm, uStack))), formAccent);
   vAlpha = alpha * uFade;
   float size = r * 2. * uDpr;
   // sub-pixel dots fade instead of flickering

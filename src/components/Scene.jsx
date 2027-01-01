@@ -5,6 +5,7 @@ import "./Scene.css";
 import portrait from "../assets/Images/issa-portrait.webp";
 import { DUR, ScrollTrigger, gsap, isLite, prefersReducedMotion } from "../motion/system";
 import { Pipeline } from "../motion/pipeline";
+import { Stack } from "../motion/stack";
 import { buildHeroStory, magnetize, playIntro } from "../motion/story";
 
 /* Mounts the particle canvas and runs it outside React's render cycle. */
@@ -30,7 +31,12 @@ const Scene = ({ theme }) => {
           ? null
           : new Pipeline(document.querySelector("#featured"), { pinned: !isLite() });
         if (pipeline) cleanups.push(() => pipeline.reset());
+        const stack = reduced
+          ? null
+          : new Stack(document.querySelector("#skills"), { sticky: !isLite() });
+        if (stack) cleanups.push(() => stack.dispose());
         await scene.init({
+          stack,
           pipeline,
           src: portrait,
           photo: document.querySelector(".hero-photo"),

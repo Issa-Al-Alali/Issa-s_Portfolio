@@ -7,8 +7,6 @@ const skillClusters = [
     icon: "fas fa-database",
     title: "Data Engineering & Warehousing",
     summary: "Orchestrated ingestion, ETL pipelines, and distributed data systems.",
-    span: "wide",
-    featured: true,
     skills: [
       "Dagster",
       "Apache Airflow",
@@ -30,7 +28,6 @@ const skillClusters = [
     icon: "fas fa-chart-bar",
     title: "Microsoft Data & BI",
     summary: "Enterprise SQL modeling, OLAP cubes, and semantic reporting.",
-    span: "narrow",
     skills: [
       "Microsoft SQL Server",
       "SSAS Tabular",
@@ -49,7 +46,6 @@ const skillClusters = [
     icon: "fas fa-brain",
     title: "AI, ML & MLOps",
     summary: "Deep learning, LLM systems, and reproducible model lifecycles.",
-    span: "narrow",
     skills: [
       "PyTorch",
       "TensorFlow",
@@ -71,7 +67,6 @@ const skillClusters = [
     icon: "fas fa-code",
     title: "Software Engineering & Delivery",
     summary: "Full-stack backends, cross-platform apps, APIs, and CI/CD automation.",
-    span: "wide",
     skills: [
       "Python",
       "SQL",
@@ -91,48 +86,46 @@ const skillClusters = [
 
 const Skills = () => {
   return (
-    <section id="skills" className="section skills">
-      <div className="container">
-        <div className="section-header" data-aos="fade-up">
-          <span className="section-tag">02 / Technical Stack</span>
-          <h2 className="section-title">Tools &amp; Capabilities</h2>
-          <p className="section-subtitle">
-            Core technologies across data engineering, enterprise BI, applied
-            machine learning, and software delivery.
-          </p>
-        </div>
+    <section id="skills" className="stack">
+      <header className="stack-header container">
+        <span className="section-tag">02 / Technical Stack</span>
+        <h2 className="display" data-split data-quiet="0.8">
+          Tools &amp; Capabilities
+        </h2>
+        <p className="stack-intro" data-quiet="0.95">
+          Core technologies across data engineering, enterprise BI, applied
+          machine learning, and software delivery.
+        </p>
+      </header>
 
-        <div className="skills-bento-grid">
+      <div className="stack-body container">
+        {/* Desktop: the four clusters turn here while the modules scroll by. */}
+        <div className="stack-stage" aria-hidden="true"></div>
+
+        <div className="stack-modules">
           {skillClusters.map((cluster, index) => (
-            <div
-              key={cluster.code}
-              className={`skill-bento-card ${cluster.span} ${cluster.featured ? "is-featured" : ""}`}
-              data-aos="fade-up"
-              data-aos-delay={60 * index}
-            >
-              <div className="bento-card-top">
-                <div className="bento-title-group">
-                  <div className="bento-icon">
-                    <i className={cluster.icon}></i>
-                  </div>
-                  <div>
-                    <span className="bento-code">MODULE {cluster.code}</span>
-                    <h3>{cluster.title}</h3>
-                  </div>
-                </div>
-                <span className="bento-count">{cluster.skills.length}</span>
-              </div>
-
-              <p className="bento-summary">{cluster.summary}</p>
-
-              <div className="cluster-skills">
-                {cluster.skills.map((skill) => (
-                  <span key={skill} className="skill-pill">
-                    {skill}
+            <article key={cluster.code} className="stack-module">
+              <div className="stack-slot" aria-hidden="true"></div>
+              <div className="stack-rule" aria-hidden="true"></div>
+              <div className="stack-copy" data-quiet="0.95">
+                <p className="stack-meta">
+                  <span>
+                    <i className={cluster.icon} aria-hidden="true"></i>
+                    MODULE {cluster.code}
                   </span>
-                ))}
+                  <span className="stack-count">{cluster.skills.length}</span>
+                </p>
+                <h3>{cluster.title}</h3>
+                <p className="stack-summary">{cluster.summary}</p>
+                <ul className="stack-skills">
+                  {cluster.skills.map((skill, i) => (
+                    <li key={skill} data-skill={index * 16 + i + 1}>
+                      {skill}
+                    </li>
+                  ))}
+                </ul>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>

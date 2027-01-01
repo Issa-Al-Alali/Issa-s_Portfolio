@@ -65,11 +65,11 @@ export function buildHeroStory(state, hasScene) {
     ease: "none",
     scrollTrigger: { trigger: ".about", start: "top bottom", end: "top 25%", scrub: true },
   });
-  // Interim: the next sections are not built yet, so the scene bows out here.
+  // Interim: Experience is not built yet, so the scene bows out after Stack.
   gsap.to(state, {
     fade: 0,
     ease: "none",
-    scrollTrigger: { trigger: ".about", start: "bottom 75%", end: "bottom 25%", scrub: true },
+    scrollTrigger: { trigger: ".stack-body", start: "bottom 70%", end: "bottom 15%", scrub: true },
   });
 
   gsap.utils.toArray("[data-split]").forEach((el) => {

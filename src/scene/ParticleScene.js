@@ -13,6 +13,7 @@ import {
   WebGLRenderer,
   LinearSRGBColorSpace,
 } from "three";
+import { buildClusters } from "./clusters";
 import { FORM_COUNT, buildForm } from "./forms";
 import { samplePortrait } from "./portrait";
 import { MAX_QUIET, fragmentShader, vertexShader } from "./shaders";
@@ -62,6 +63,12 @@ export class ParticleScene {
       uMouse: { value: new Vector3() },
       uTilt: { value: new Vector2() },
       uThread: { value: new Vector2(0, 60) },
+      uStack: { value: 0 },
+      uCluster: { value: Array.from({ length: 4 }, () => new Vector4(0, 0, 1, 1)) },
+      uBeads: { value: [1, 1, 1, 1] },
+      uLoop: { value: new Vector3(0, 0, 1) },
+      uRule: { value: new Vector2() },
+      uHot: { value: new Vector2(-1, 0) },
       uForm: { value: 0 },
       uStep: { value: 0 },
       uFormBox: { value: new Vector3(0, 0, 1) },
@@ -81,8 +88,9 @@ export class ParticleScene {
     };
   }
 
-  async init({ src, photo, threadAnchor, pipeline }) {
+  async init({ src, photo, threadAnchor, pipeline, stack }) {
     this.pipeline = pipeline;
+    this.stack = stack;
     this.photo = photo;
     this.threadAnchor = threadAnchor;
     this.quietEls = [...document.querySelectorAll("[data-quiet]")];
@@ -103,6 +111,10 @@ export class ParticleScene {
     this.geometry.setAttribute("aFrom", blank);
     this.geometry.setAttribute("aTo", blank);
     this.forms = new Array(FORM_COUNT);
+    if (stack) {
+      this.clusters = new BufferAttribute(buildClusters(stack.counts, data.count), 4);
+      this.uniforms.uBeads.value = stack.counts;
+    }
     this.material = new ShaderMaterial({
       vertexShader,
       fragmentShader,
@@ -164,6 +176,24 @@ export class ParticleScene {
       Math.sin(this.time * 0.23) * 0.08 + u.uTilt.value.y * 0.12
     );
     return v.fade;
+  }
+
+  layoutStack(origin, H, dt) {
+    const u = this.uniforms;
+    const v = this.stack?.read(H, origin);
+    u.uStack.value = v?.weight ?? 0;
+    if (!v || v.weight <= 0) return;
+    this.geometry.setAttribute("aFrom", this.clusters);
+    v.clusters.forEach((c, i) => u.uCluster.value[i].fromArray(c));
+    u.uLoop.value.fromArray(v.loop);
+    u.uRule.value.fromArray(v.rule);
+    const hot = u.uHot.value;
+    const k = 1 - Math.exp(-dt * 9);
+    if (this.stack.hot >= 0 && this.stack.hot !== hot.x) {
+      hot.x = this.stack.hot;
+      hot.y *= 0.3;
+    }
+    hot.y += ((this.stack.hot >= 0 ? 1 : 0) - hot.y) * k;
   }
 
   layout(dt, origin) {
@@ -234,6 +264,7 @@ export class ParticleScene {
     const u = this.uniforms;
     const origin = this.canvas.getBoundingClientRect();
     const fade = Math.max(this.state.fade, this.layoutPipeline(origin, u.uRes.value.y));
+    if (this.state.fade > 0.001) this.layoutStack(origin, u.uRes.value.y, dt);
     if (fade <= 0.001) {
       if (!this.cleared) this.renderer.clear();
       this.cleared = true;
