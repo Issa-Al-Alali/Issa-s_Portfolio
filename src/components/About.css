@@ -60,41 +60,39 @@ html:not(.motion) .about-thread {
   color: var(--color-heading);
 }
 
-/* Two dates, set large enough to carry the section on their own. */
+/* Same two columns as the text above: small date, then the degree. */
 .about-education {
   grid-column: 1 / -1;
   display: grid;
-  gap: clamp(2.5rem, 7vh, 5rem);
-  margin-top: 4vh;
+  gap: clamp(2rem, 5vh, 3.2rem);
 }
 
 .education-item {
   display: grid;
-  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: clamp(1rem, 2vw, 2rem);
-  align-items: end;
+  align-items: baseline;
 }
 
 .edu-date {
-  font-size: clamp(3.4rem, 10.5vw, 13rem);
-  font-weight: 900;
-  font-stretch: 125%;
-  line-height: 0.8;
-  letter-spacing: -0.055em;
-  white-space: nowrap;
-  color: var(--color-heading);
+  grid-column: 1 / 6;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
 }
 
 .edu-what {
+  grid-column: 6 / 13;
   display: grid;
-  gap: 0.35rem;
+  gap: 0.5rem;
 }
 
 .edu-degree {
-  font-size: clamp(1.1rem, 1.5vw, 1.6rem);
+  font-size: clamp(1.35rem, 2.1vw, 2.3rem);
   font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
   color: var(--color-heading);
 }
 
@@ -116,11 +114,15 @@ html:not(.motion) .about-thread {
   }
 
   .education-item {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 1.2rem;
+    row-gap: 0.5rem;
+  }
+
+  .edu-date,
+  .edu-what {
+    grid-column: 1 / -1;
   }
 
   .edu-date {
-    font-size: 15.5vw;
+    font-size: 1rem;
   }
 }
