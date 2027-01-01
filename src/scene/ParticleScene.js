@@ -64,6 +64,8 @@ export class ParticleScene {
       uMouse: { value: new Vector3() },
       uTilt: { value: new Vector2() },
       uThread: { value: new Vector2(0, 60) },
+      uFig: { value: 0 },
+      uFigBox: { value: new Vector4(0, 0, 1, 1) },
       uStack: { value: 0 },
       uCluster: { value: Array.from({ length: 4 }, () => new Vector4(0, 0, 1, 1)) },
       uBeads: { value: [1, 1, 1, 1] },
@@ -100,12 +102,13 @@ export class ParticleScene {
     };
   }
 
-  async init({ src, photo, threadAnchor, pipeline, stack, journey }) {
+  async init({ src, photo, threadAnchor, figure, pipeline, stack, journey }) {
     this.journey = journey;
     this.pipeline = pipeline;
     this.stack = stack;
     this.photo = photo;
     this.threadAnchor = threadAnchor;
+    this.figure = figure;
     this.quietEls = [...document.querySelectorAll("[data-quiet]")];
     const data = await samplePortrait(src, {
       cell: this.lite ? 3.3 : 2.14,
@@ -207,6 +210,20 @@ export class ParticleScene {
     hot.y += ((this.stack.hot >= 0 ? 1 : 0) - hot.y) * k;
   }
 
+  layoutFigure(origin, H) {
+    const u = this.uniforms;
+    u.uFig.value = 0;
+    if (!this.figure || u.uStack.value >= 1 || u.uLine.value > 0) return;
+    const r = this.figure.getBoundingClientRect();
+    u.uFig.value = clamp01((H * 0.92 - (r.top - origin.top)) / (H * 0.5));
+    u.uFigBox.value.set(
+      r.left - origin.left + r.width / 2,
+      r.top - origin.top + r.height / 2,
+      r.width / 2,
+      r.height / 2
+    );
+  }
+
   layoutJourney(origin, H) {
     const s = this.journey?.read(H, origin);
     if (!s) return;
@@ -296,6 +313,7 @@ export class ParticleScene {
     // A finished scene is skipped once the next one has fully taken over.
     if (u.uLine.value < 1) this.layoutStack(origin, H, dt);
     else u.uStack.value = 0;
+    this.layoutFigure(origin, H);
     if (u.uGrid.value < 1) this.layoutPipeline(origin, H);
     this.time += Math.min(dt, 0.05);
     this.layout(dt, origin);

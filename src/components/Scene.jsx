@@ -44,6 +44,7 @@ const Scene = ({ theme }) => {
           pipeline,
           src: portrait,
           photo: document.querySelector(".hero-photo"),
+          figure: reduced ? null : document.querySelector(".about-figure"),
           threadAnchor: document.querySelector("[data-thread]"),
         });
         if (cancelled) return null;

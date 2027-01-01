@@ -19,6 +19,8 @@ uniform float uDpr, uTime, uIntro, uMorph, uCalm, uFade, uDark;
 uniform vec3 uMouse;     // x, y, strength
 uniform vec2 uTilt;
 uniform vec2 uThread;    // y, amplitude
+uniform float uFig;      // About figure: raw data, funnel, ordered bars
+uniform vec4 uFigBox;    // centre x, y, half width, half height
 uniform float uStack;    // 0 = streams, 1 = skill clusters (aFrom holds the shape)
 uniform vec4 uCluster[4]; // centre x, y, scale, alpha
 uniform float uBeads[4]; // skills per cluster
@@ -55,6 +57,10 @@ vec2 flow(vec2 p, float t) {
     cos(p.x * .009 - t * .5) + sin(p.y * .015 + t * .3 + p.x * .007)
   ) * .5;
 }
+
+// About figure, in a -1..1 box: funnel radius and bar height
+float funnel(float k) { return .045 + .84 * pow(1. - k, 1.9); }
+float bar(float m) { return .16 + .5 * m * m + .05 * sin(m * 11.); }
 
 void main() {
   float tie = step(.5, aKind) * step(aKind, 1.5);
@@ -134,8 +140,70 @@ void main() {
   float r = mix(r0, mix(rS, rT, tie), t);
   float alpha = mix(aHome, mix(aS, 1., tie), t);
 
-  // --- 3. skill clusters -----------------------------------------------------
+  // --- about: loose data pours through a funnel and lands as ordered bars ------
   float accent = max(tie, amb * step(.955, aSeed.y));
+  if (uFig > 0. && uStack < 1.) {
+    float unit = clamp(uFigBox.w / 320., .6, 1.25);
+    float col = floor(aSeed.x * 7.);
+    float top = 1. - bar(col / 6.);
+    float barX = (col - 3.) * .27;
+
+    // falling data: noisy at the rim, in clean strands by the neck
+    float k = fract(aSeed.y + uTime * (.016 + aSeed.w * .02));
+    float fall = clamp(k / .8, 0., 1.);
+    float fan = clamp((k - .8) / .2, 0., 1.);
+    float raw = (1. - fall) * (1. - fall);
+    float ang = mix(floor(aSeed.w * 30.) / 30., aSeed.w, .1 + raw * .9) * 2. * PI + uTime * .22 + fall * fall * 4.;
+    float rad = funnel(fall) * (1. + (aSeed.x - .5) * raw * .7);
+    vec2 q = vec2(cos(ang) * rad, mix(-.8, .1, fall) + sin(ang) * rad * .24 + (aSeed.x - .5) * raw * .3);
+    q = mix(q, vec2(barX + (aSeed.w - .5) * .16, top), vec2(smoothstep(0., .8, fan), fan * fan));
+    float fa = mix(.4, 1., sin(ang) * .5 + .5) * smoothstep(0., .06, k) * (1. - fan * .5);
+    float fr = unit * (.65 + fract(aSeed.w * 17.) * .65);
+
+    // landed data: every dot has a place
+    float landed = step(.6, aSeed.z);
+    float pitch = .2 * uFigBox.z / 8.;
+    float rows = max(1., floor((1. - top) * uFigBox.w / pitch * ease(uFig)));
+    vec2 cell = floor(vec2(aSeed.y * 8., aSeed.w * rows));
+    vec2 b = vec2(barX * uFigBox.z + (cell.x - 3.5) * pitch, uFigBox.w - (cell.y + .5) * pitch);
+    vec2 fp = uFigBox.xy + mix(q * uFigBox.zw, b, landed);
+    fr = mix(fr, pitch * .21, landed);
+    fa = mix(fa, .75 + .25 * sin(cell.y * .5 - uTime * 1.6 + col), landed);
+
+    // thread: winds down the funnel, then draws the trend over the bars
+    float v = clamp(u, 0., 1.);
+    float end = step(aSeed.w, .1);
+    v = mix(v, 1., end);
+    vec2 tq;
+    float ta = 1.;
+    if (v < .66) {
+      float h = v / .66;
+      float th = h * 4.5 * PI + .6;
+      tq = vec2(cos(th), sin(th) * .24) * funnel(h) * 1.04 + vec2(0., mix(-.8, .1, h));
+      ta = mix(.35, 1., sin(th) * .5 + .5);
+    } else {
+      float m = (v - .76) / .24;
+      vec2 trend = vec2(mix(-.81, .81, clamp(m, 0., 1.)), 1. - bar(clamp(m, 0., 1.)) - .09);
+      float g = clamp((v - .66) / .1, 0., 1.);
+      vec2 neck = vec2(.045, .1);
+      vec2 bend = vec2(0., .5);
+      tq = m < 0. ? mix(mix(neck, bend, g), mix(bend, trend, g), g) : trend;
+    }
+    float da = aSeed.x * 2. * PI;
+    vec2 tp = uFigBox.xy + tq * uFigBox.zw + (aSeed.yx - .5) * 2.6;
+    tp += end * vec2(cos(da), sin(da)) * sqrt(aSeed.z) * 7. * unit;
+    fp = mix(fp, tp, tie);
+    fr = mix(fr, 1.25 + .9 * pow(.5 + .5 * sin(v * 30. - uTime * 2.4), 10.), tie);
+    fa = mix(fa, ta, tie);
+
+    // the background streams keep running behind it
+    float ft = ease((uFig - aSeed.z * .35) / .65) * (1. - amb);
+    p = mix(p, fp, ft) + sin(ft * PI) * flow(p * .7, uTime + 5.) * 90. * (1. - tie);
+    r = mix(r, fr, ft);
+    alpha = mix(alpha, fa, ft);
+  }
+
+  // --- 3. skill clusters -----------------------------------------------------
   if (uStack > 0. && uForm <= 0.) {
     float id = aFrom.w;
     float c = floor(id / 16.);
