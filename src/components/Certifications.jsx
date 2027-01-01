@@ -1,13 +1,13 @@
 import React, { useState } from "react";
 import "./Certifications.css";
 
-import flaskImage from "../assets/Images/flaskframework.jpg";
-import flutterFirebaseImage from "../assets/Images/FlutterCertification.jpg";
-import flutterApiImage from "../assets/Images/Flutter_Api.jpg";
-import cybersecurityImage from "../assets/Images/CyberSecurityBootcamp_Cer.jpg";
-import nodejsImage from "../assets/Images/NodeJsMasterClass.jpg";
-import microsoftCer from "../assets/Images/microsoftCer.png";
-import linkedIn from "../assets/Images/linkedin.png";
+import flaskImage from "../assets/Images/certificates/flaskframework.webp";
+import flutterFirebaseImage from "../assets/Images/certificates/FlutterCertification.webp";
+import flutterApiImage from "../assets/Images/certificates/Flutter_Api.webp";
+import cybersecurityImage from "../assets/Images/certificates/CyberSecurityBootcamp_Cer.webp";
+import nodejsImage from "../assets/Images/certificates/NodeJsMasterClass.webp";
+import microsoftCer from "../assets/Images/certificates/microsoftCer.webp";
+import linkedIn from "../assets/Images/certificates/linkedin.webp";
 
 const certificationsData = [
   {
